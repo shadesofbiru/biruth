@@ -1,0 +1,4985 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #17171b;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.phone {
+  position: relative;
+  width: min(420px, 94vw);
+  height: min(890px, 96vh);
+  min-height: 620px;
+  overflow: hidden;
+  border: 3px solid #38383d;
+  border-radius: 60px;
+  background: #100d11;
+  box-shadow: 0 0 0 5px #111, 0 20px 70px #0009;
+  isolation: isolate;
+}
+.wallpaper {
+  position: absolute;
+  inset: 7px;
+  z-index: -2;
+  border-radius: 49px;
+  background: linear-gradient(#08050a22, #08050a44),
+    url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1000&q=90")
+    center / cover;
+}
+.status-bar {
+  position: absolute;
+  z-index: 10;
+  top: 24px;
+  left: 45px;
+  right: 43px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+.island {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 125px;
+  height: 37px;
+  background: #000;
+  border-radius: 25px;
+}
+.status-icons {
+  font-size: 13px;
+}
+.lock-screen,
+.passcode-screen {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.4s ease, opacity 0.3s ease;
+}
+.date {
+  position: absolute;
+  top: 95px;
+  width: 100%;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 650;
+}
+.clock {
+  position: absolute;
+  top: 120px;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(78px, 20vw, 105px);
+  font-weight: 300;
+  letter-spacing: -5px;
+  font-variant-numeric: tabular-nums;
+}
+.language {
+  position: absolute;
+  top: 245px;
+  width: 100%;
+  text-align: center;
+  font-size: 13px;
+}
+.notification {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 22px;
+  background: rgba(225, 222, 229, 0.76);
+  color: #19181b;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+.lock-notification {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 140px;
+}
+.app-icon {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: white;
+  color: #ff8e50;
+  font-size: 26px;
+}
+.notification-text {
+  flex: 1;
+  min-width: 0;
+}
+.notification-text strong,
+.popup-text strong {
+  font-size: 14px;
+}
+.notification-text p,
+.popup-text p {
+  margin: 3px 0 0;
+  font-size: 13px;
+}
+.now {
+  align-self: flex-start;
+  color: #777;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.bottom-controls {
+  position: absolute;
+  bottom: 32px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.circle-button {
+  width: 47px;
+  height: 47px;
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  background: #18161caa;
+  font-size: 22px;
+  cursor: pointer;
+}
+.swipe-text {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 180px;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  color: #ffffffcc;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+/*Passcode screen*/
+.passcode-screen {
+  background: radial-gradient(ellipse at 35% 30%, #49333766, transparent 50%),
+    linear-gradient(145deg, #1c1519, #0c0b0f 65%, #190f13);
+  border-radius: inherit;
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+.passcode-screen.visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.lock-screen.dismissed {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+.passcode-screen h2 {
+  position: absolute;
+  top: 130px;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 650;
+}
+.passcode-dots {
+  position: absolute;
+  top: 174px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 23px;
+}
+.passcode-dots span {
+  width: 13px;
+  height: 13px;
+  border: 1px solid white;
+  border-radius: 50%;
+}
+.passcode-dots span.filled {
+  background: white;
+}
+.keypad {
+  position: absolute;
+  top: 228px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 288px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  gap: 15px 19px;
+}
+.key {
+  width: 79px;
+  height: 79px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: #484448bd;
+  color: white;
+  cursor: pointer;
+  transition: background 0.1s, transform 0.1s;
+}
+.key:active {
+  background: #777177;
+  transform: scale(0.95);
+}
+.key b {
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+.key small {
+  min-height: 11px;
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+.passcode-bottom {
+  position: absolute;
+  bottom: 47px;
+  left: 55px;
+  right: 55px;
+  display: flex;
+  justify-content: space-between;
+}
+.passcode-bottom button {
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+.error-message {
+  position: absolute;
+  top: 202px;
+  width: 100%;
+  text-align: center;
+  color: #ffb6c0;
+  font-size: 12px;
+}
+.home-indicator {
+  position: absolute;
+  z-index: 20;
+  bottom: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 118px;
+  height: 5px;
+  border-radius: 10px;
+  background: white;
+}
+/*Popup notifikasi otomatis*/
+.popup {
+  position: absolute;
+  z-index: 30;
+  top: 75px;
+  left: 17px;
+  right: 17px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 20px;
+  background: #e7e5ebf2;
+  color: #19181b;
+  box-shadow: 0 8px 25px #0005;
+  backdrop-filter: blur(20px);
+  opacity: 0;
+  transform: translateY(-15px);
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+.popup.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.popup-icon {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #f6a6cd, #9a67dd);
+  font-size: 24px;
+}
+.popup-text {
+  flex: 1;
+  min-width: 0;
+}
+@media (max-height: 740px) {
+  .date {
+    top: 75px;
+  }
+  .clock {
+    top: 100px;
+  }
+  .language {
+    top: 215px;
+  }
+  .notification.lock-notification {
+    bottom: 125px;
+  }
+  .passcode-screen h2 {
+    top: 95px;
+  }
+  .passcode-dots {
+    top: 140px;
+  }
+  .keypad {
+    top: 185px;
+    gap: 10px 17px;
+  }
+  .key {
+    width: 70px;
+    height: 70px;
+  }
+  .passcode-bottom {
+    bottom: 37px;
+  }
+}
+@media (max-width: 370px) {
+  .keypad {
+    width: 258px;
+    gap: 13px;
+  }
+  .key {
+    width: 72px;
+    height: 72px;
+  }
+  .status-bar {
+    left: 32px;
+    right: 32px;
+  }
+}
+/*Halaman setelah login*/
+.unlocked-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  padding: 100px 24px 40px;
+  background: linear-gradient(160deg, #25203a, #101018);
+  color: white;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  overflow-y: auto;
+}
+.unlocked-screen.visible {
+  opacity: 1;
+  visibility: visible;
+}
+.unlocked-screen h1 {
+  font-size: 30px;
+}
+.unlocked-screen .content {
+  margin-top: 30px;
+}
+/*HOME SCREEN*/
+.unlocked-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  padding: 70px 16px 95px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: inherit;
+  background: linear-gradient(
+    145deg,
+    #102c55dd,
+    #18122ee8 60%,
+    #431e48dd
+  );
+  color: white;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .3s ease;
+  scrollbar-width: none;
+}
+.unlocked-screen.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.home-status {
+  position: absolute;
+  top: 22px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 700;
+}
+.home-widgets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+.home-widget {
+  min-width: 0;
+  height: 140px;
+  padding: 13px;
+  border-radius: 22px;
+  color: white;
+  background: #ffffff25;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.home-widget small {
+  font-size: 12px;
+}
+.weather-widget {
+  background: linear-gradient(145deg, #1688e7dd, #69b9e6bb);
+}
+.weather-widget strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 43px;
+  font-weight: 300;
+}
+.home-widget p {
+  margin: 5px 0;
+  font-size: 11px;
+}
+.calendar-widget {
+  background: #f5f3f3ee;
+  color: #222;
+}
+.calendar-widget small {
+  color: #ff5555;
+  font-weight: 700;
+}
+.calendar-widget strong {
+  display: block;
+  font-size: 43px;
+  font-weight: 300;
+}
+.calendar-widget p {
+  font-size: 11px;
+}
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 7px;
+  row-gap: 19px;
+}
+.app-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+.app-icon-box {
+  width: clamp(47px, 15vw, 61px);
+  height: clamp(47px, 15vw, 61px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: white;
+  color: #222;
+  font-size: 29px;
+  box-shadow: 0 3px 8px #0002;
+}
+.app-item:active,
+.dock-app:active {
+  transform: scale(.9);
+}
+.facetime {
+  background: #16cb56;
+  color: white;
+}
+.calendar-app {
+  flex-direction: column;
+}
+.calendar-app small {
+  color: #ef4545;
+  font-size: 9px;
+}
+.calendar-app b {
+  font-size: 28px;
+  font-weight: 400;
+}
+.photos {
+  background: #fff;
+}
+.camera-app {
+  background: #d9d9df;
+}
+.mail {
+  background: #08aaf1;
+  color: white;
+}
+.clock-app {
+  background: #eee;
+}
+.maps {
+  background: #e6f5dc;
+}
+.weather-app {
+  background: #238de8;
+}
+.notes {
+  background: #fff0a4;
+}
+.reminders {
+  background: #fff;
+}
+.stocks {
+  background: #292a31;
+  color: #65e3c1;
+}
+.books {
+  background: #ff982e;
+  color: white;
+}
+.appstore {
+  background: #1688ee;
+  color: white;
+}
+.podcasts {
+  background: #b64ce2;
+  color: white;
+}
+.tv {
+  background: #171717;
+  color: white;
+  font-size: 19px;
+}
+.health {
+  background: #fff;
+  color: #fa4776;
+}
+.home-app {
+  background: #fff2cf;
+  color: #f6a52e;
+}
+.wallet {
+  background: #e4e4e4;
+}
+.settings {
+  background: #c8cbd1;
+}
+.home-page-dots {
+  margin: 19px 0 16px;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 5px;
+}
+.app-dock {
+  position: sticky;
+  bottom: -80px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 0 -5px;
+  padding: 12px;
+  border-radius: 25px;
+  background: #ffffff40;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+}
+.dock-app {
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 15px;
+  font-size: 29px;
+  cursor: pointer;
+  transition: transform .1s;
+}
+.phone-app, .messages-app {
+  background: #16cb56;
+  color: white;
+}
+.safari-app {
+  background: #f4f7ff;
+}
+.messages-app {
+  font-size: 23px;
+}
+.music-app {
+  background: #fa3457;
+  color: white;
+}
+.app-message {
+  display: none;
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 15px;
+  background: #111b;
+  text-align: center;
+  font-size: 13px;
+}
+.app-message.visible {
+  display: block;
+}
+.lock-again {
+  display: block;
+  margin: 15px auto 0;
+  padding: 8px 14px;
+  border: 1px solid #ffffff55;
+  border-radius: 20px;
+  background: #1117;
+  color: white;
+  cursor: pointer;
+}
+@media (max-height: 740px) {
+  .unlocked-screen {
+    padding-top: 60px;
+  }
+  .home-widget {
+    height: 115px;
+    padding: 10px;
+  }
+  .weather-widget strong {
+    font-size: 34px;
+  }
+  .app-grid {
+    row-gap: 12px;
+  }
+  .app-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+}
+/*iOS-inspired app icons with glass finish*/
+.app-grid {
+  column-gap: 7px;
+  row-gap: 18px;
+}
+.app-item {
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: -.15px;
+  text-shadow: 0 1px 4px #0006;
+  -webkit-tap-highlight-color: transparent;
+}
+.ios-icon {
+  position: relative;
+  isolation: isolate;
+  width: clamp(52px, 15.5vw, 64px);
+  height: clamp(52px, 15.5vw, 64px);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: 22%;
+  border: 1px solid #ffffff35;
+  box-shadow: inset 0 1px 1px #ffffff8a,
+    inset 0 -1px 2px #0002,
+    0 3px 8px #0003;
+  transition: transform .16s ease, filter .16s ease;
+}
+.ios-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    145deg,
+    #ffffff30 0%,
+    #ffffff08 35%,
+    transparent 60%,
+    #0000000b 100%
+  );
+  box-shadow: inset 0 0 0 1px #ffffff12;
+}
+.ios-icon svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.app-item:active .ios-icon {
+  transform: scale(.9);
+  filter: brightness(1.12);
+}
+.facetime-icon {
+  background: linear-gradient(145deg, #42ed75, #04a83b);
+}
+.calendar-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  background: linear-gradient(180deg, #fff 0%, #fff 24%, #f8f8fa 24%);
+  color: #111;
+  text-shadow: none;
+}
+.calendar-red {
+  color: #f04444;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .5px;
+}
+.calendar-number {
+  font-size: 33px;
+  line-height: 1.05;
+  font-weight: 400;
+}
+.photos-icon {
+  background: linear-gradient(145deg, #fff, #f4f3f7);
+}
+.camera-icon {
+  background: linear-gradient(145deg, #d9dbe1, #8e929d);
+}
+.mail-icon {
+  background: linear-gradient(145deg, #51d5ff, #0781ec);
+}
+.clock-icon {
+  background: linear-gradient(145deg, #e9e9eb, #aaaeb5);
+}
+.maps-icon {
+  background: linear-gradient(145deg, #b4ebd0, #dff1c9);
+}
+.weather-icon {
+  background: linear-gradient(145deg, #4cc7ff, #1571e5);
+}
+.notes-icon {
+  background: linear-gradient(145deg, #fff4b4, #f7f7f4);
+}
+.reminders-icon {
+  background: linear-gradient(145deg, #fff, #eceef2);
+}
+.stocks-icon {
+  background: linear-gradient(145deg, #41434b, #111217);
+}
+.books-icon {
+  background: linear-gradient(145deg, #ffc052, #e86b0b);
+}
+.appstore-icon {
+  background: linear-gradient(145deg, #5ad6ff, #0064e8);
+}
+.podcasts-icon {
+  background: linear-gradient(145deg, #e97af5, #7a2ed7);
+}
+.tv-icon {
+  background: linear-gradient(145deg, #34343a, #050506);
+}
+.health-icon {
+  background: linear-gradient(145deg, #fff, #f9f3f5);
+}
+.home-icon {
+  background: linear-gradient(145deg, #fff, #fff4d9);
+}
+.wallet-icon {
+  background: linear-gradient(145deg, #3a3b41, #111216);
+}
+.settings-icon {
+  background: linear-gradient(145deg, #e6e7eb, #9da1aa);
+}
+@media (max-width: 370px) {
+  .ios-icon {
+    width: 49px;
+    height: 49px;
+    border-radius: 12px;
+  }
+  .app-grid {
+    row-gap: 14px;
+  }
+  .app-item {
+    font-size: 10px;
+  }
+}
+/*Mencegah scroll pada halaman after login*/
+.unlocked-screen {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  touch-action: pan-x pan-y;
+}
+/*Pastikan isi halaman tidak memicu scroll*/
+.unlocked-screen .app-grid {
+  overflow: hidden;
+}
+/*Cegah scroll pada halaman ponsel*/
+.phone {
+  overflow: hidden;
+}
+.calendar-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: linear-gradient(#ffffff 0 25%, #fafafa 25% 100%);
+  color: #111;
+  text-shadow: none;
+}
+.calendar-red {
+  color: #ed4141;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.calendar-number {
+  color: #171717;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+.calendar-app {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  flex-direction: column;
+  padding: 54px 18px 22px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: #f8f8fa;
+  color: #171719;
+  border-radius: inherit;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.calendar-app.visible {
+  display: flex;
+}
+.calendar-app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.calendar-app-header h2 {
+  font-size: 22px;
+  margin: 0;
+  font-weight: 750;
+}
+.calendar-back,
+.calendar-today,
+.calendar-month-header button {
+  border: 0;
+  background: transparent;
+  color: #087aff;
+  cursor: pointer;
+  font: inherit;
+}
+.calendar-back,
+.calendar-today {
+  font-size: 14px;
+}
+.calendar-month-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 28px 0 18px;
+}
+.calendar-month-header h3 {
+  margin: 0;
+  font-size: 19px;
+}
+.calendar-month-header button {
+  font-size: 30px;
+  padding: 0 8px;
+}
+.calendar-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px 2px;
+  text-align: center;
+}
+.calendar-weekday {
+  color: #777780;
+  font-size: 11px;
+  font-weight: 600;
+  padding-bottom: 8px;
+}
+.calendar-day {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  margin: auto;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #202024;
+  font-size: 14px;
+  cursor: pointer;
+}
+.calendar-day.other-month {
+  color: #b8b8be;
+}
+.calendar-day.is-today {
+  color: #fff;
+  background: #ff3b30;
+  font-weight: 700;
+}
+.calendar-day.is-selected:not(.is-today) {
+  outline: 2px solid #087aff;
+  outline-offset: -2px;
+}
+.calendar-events {
+  margin-top: 30px;
+  border-top: 1px solid #dedee3;
+  padding-top: 18px;
+}
+.calendar-events h3 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+.calendar-events p {
+  font-size: 14px;
+  color: #777780;
+}
+.calendar-app-indicator {
+  position: sticky;
+  bottom: 0;
+  margin: auto auto 0;
+  flex-shrink: 0;
+  width: 108px;
+  height: 4px;
+  border-radius: 10px;
+  background: #222;
+}
+/*Lingkari setiap tanggal 18*/
+.calendar-day.jeanne-day {
+  border: 2px solid #ff3b30;
+  font-weight: 700;
+}
+/*Tanggal 18 yang sedang dipilih*/
+.calendar-day.jeanne-day.is-selected {
+  background: #ff3b30;
+  color: white;
+}
+/*Jika tanggal 18 adalah hari ini*/
+.calendar-day.jeanne-day.is-today {
+  background: #ff3b30;
+  color: white;
+  border: 2px solid #ff3b30;
+}
+/*Lingkari tanggal dengan acara spesial*/
+.calendar-day.special-event {
+  border: 2px solid #ff3b30;
+  font-weight: 700;
+}
+/*Tanggal spesial yang sedang dipilih*/
+.calendar-day.special-event.is-selected,
+.calendar-day.special-event.is-today {
+  background: #ff3b30;
+  color: white;
+}
+.photos-app {
+  position: absolute;
+  inset: 0;
+  z-index: 55;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #fff;
+  color: #171719;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.photos-app.visible {
+  display: flex;
+}
+.photos-header {
+  flex-shrink: 0;
+  padding: 48px 16px 12px;
+  background: rgba(255, 255, 255, .97);
+}
+.photos-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.photos-back,
+.photos-select {
+  border: 0;
+  background: transparent;
+  color: #087aff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.photos-header h1 {
+  margin: 20px 0 2px;
+  font-size: 34px;
+  letter-spacing: -1px;
+  font-weight: 750;
+}
+.photos-header p {
+  margin: 0;
+  color: #85858b;
+  font-size: 12px;
+}
+.photos-tabs {
+  display: flex;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 4px;
+  background: #ededf0;
+  border-radius: 10px;
+}
+.photos-tab {
+  flex: 1;
+  padding: 7px 2px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #55555b;
+  font-size: 12px;
+  cursor: pointer;
+}
+.photos-tab.active {
+  background: #fff;
+  color: #111;
+  font-weight: 650;
+  box-shadow: 0 1px 3px #00000012;
+}
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 2px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  align-content: start;
+  padding-bottom: 8px;
+}
+.photo-tile {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: #eee;
+  cursor: pointer;
+}
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  transition: transform .2s ease;
+}
+.photo-tile:active .photo-placeholder {
+  transform: scale(.96);
+}
+.photo-one {
+  background: linear-gradient(145deg, #f7d5ba, #df8f78 48%, #6d777e);
+}
+.photo-two {
+  background: linear-gradient(160deg, #c2e4f0, #6eacc0 45%, #416d83);
+}
+.photo-three {
+  background: linear-gradient(140deg, #f4c2d7, #c277a2 55%, #5e456d);
+}
+.photo-four {
+  background: linear-gradient(160deg, #f8e5ad, #e5a85d 50%, #8e6950);
+}
+.photo-five {
+  background: linear-gradient(135deg, #d9d9e9, #8588b9 55%, #464d75);
+}
+.photo-six {
+  background: linear-gradient(160deg, #bce6c4, #5fa17a 50%, #35675b);
+}
+.photo-seven {
+  background: linear-gradient(140deg, #f4d3b2, #cb8765 55%, #674d5a);
+}
+.photo-eight {
+  background: linear-gradient(160deg, #d6ecfa, #85b8dc 50%, #506e9a);
+}
+.photo-nine {
+  background: linear-gradient(145deg, #ead5fa, #b18ad2 55%, #67517f);
+}
+.photo-ten {
+  background: linear-gradient(160deg, #f5c6bd, #e17c80 50%, #96536b);
+}
+.photo-eleven {
+  background: linear-gradient(135deg, #dce7c2, #a5b87c 55%, #647c5c);
+}
+.photo-twelve {
+  background: linear-gradient(145deg, #c6d8e8, #778fae 55%, #414e6b);
+}
+.photos-bottom-nav {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 4px 23px;
+  border-top: 1px solid #eeeeef;
+  background: rgba(250, 250, 252, .98);
+}
+.photos-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 50px;
+  border: 0;
+  background: transparent;
+  color: #777780;
+  cursor: pointer;
+}
+.photos-nav-item span {
+  font-size: 21px;
+  line-height: 1;
+}
+.photos-nav-item small {
+  font-size: 10px;
+}
+.photos-nav-item.active {
+  color: #087aff;
+}
+.photos-home-indicator {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  width: 108px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  background: #171719;
+  pointer-events: none;
+}
+.photo-viewer.visible {
+  display: flex;
+}
+.photo-viewer-close {
+  position: absolute;
+  top: 44px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #292929;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+}
+.photo-viewer-content .photo-placeholder {
+  width: 100%;
+  height: 100%;
+}
+.photo-viewer-caption {
+  color: #ddd;
+  font-size: 13px;
+}
+/*Perbaikan kompatibilitas Safari iPhone*/
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html {
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overscroll-behavior: none;
+}
+.phone {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-transform: translateZ(0);
+}
+/*Pastikan aplikasi memenuhi frame ponsel*/
+#lockScreen,
+#passcodeScreen,
+#unlockedScreen,
+#calendarApp,
+#photosApp {
+  box-sizing: border-box;
+}
+/*Dukungan area aman pada iPhone*/
+@supports (padding: env(safe-area-inset-top)) {
+  .phone {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+.photo-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+/*Foto di grid galeri*/
+.photo-tile {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  padding: 0;
+  border: none;
+  background: #f2f2f7;
+}
+.photo-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+/*Tampilan foto setelah diklik*/
+.photo-viewer {
+  background: #000;
+  padding: 0;
+}
+.photo-viewer-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  overflow: hidden;
+  background: #000;
+}
+/*Tampilan foto saat dibuka*/
+.photo-viewer {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 60px 0;
+  overflow: hidden;
+  background: #000;
+  border-radius: inherit;
+}
+
+/*Area foto*/
+.photo-viewer-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #000;
+}
+/*Foto menyesuaikan layar tanpa terpotong*/
+.photo-viewer-content img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+/*Tombol kembali*/
+.photo-viewer-back {
+  position: absolute;
+  top: 52px;
+  left: 14px;
+  z-index: 2;
+  padding: 9px 13px;
+  border: none;
+  border-radius: 20px;
+  background: rgba(50, 50, 50, 0.75);
+  color: white;
+  font-size: 14px;
+}
+/*Nama foto*/
+#photoViewerCaption {
+  position: absolute;
+  bottom: 30px;
+  margin: 0;
+  color: white;
+  font-size: 13px;
+}
+/*Tombol hapus*/
+.photo-viewer .photo-delete-btn {
+  position: absolute;
+  right: 14px;
+  bottom: 24px;
+  z-index: 2;
+}
+.photo-viewer-back {
+  z-index: 2;
+  top: 52px;
+  left: 14px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: rgba(40, 40, 40, 0.7);
+  color: white;
+}
+#photoViewerCaption {
+  position: absolute;
+  bottom: 65px;
+  color: white;
+  text-align: center;
+}
+.photo-delete-btn {
+  position: absolute;
+  right: 16px;
+  bottom: 60px;
+}
+/*Apple Books-inspired interface*/
+.books-app {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding-top: 48px;
+  border-radius: inherit;
+  color: #171719;
+  background: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.books-app.visible {
+  display: flex;
+}
+.books-header {
+  flex-shrink: 0;
+  padding: 8px 20px 14px;
+  background: #fff;
+}
+.books-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.books-back,
+.books-edit {
+  border: 0;
+  background: transparent;
+  color: #087aff;
+  cursor: pointer;
+  font-size: 14px;
+}
+.books-header h1 {
+  margin: 15px 0 18px;
+  font-size: 31px;
+  letter-spacing: -1px;
+  font-weight: 750;
+}
+.books-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: #f0f0f5;
+  color: #777;
+}
+.books-search span {
+  font-size: 20px;
+}
+.books-search input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #171719;
+  font: inherit;
+  font-size: 14px;
+}
+.books-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px 20px 30px;
+}
+.books-reading-section,
+.books-library-section {
+  margin-bottom: 28px;
+}
+.books-content h2 {
+  margin: 8px 0 16px;
+  font-size: 21px;
+  letter-spacing: -0.4px;
+}
+.books-reading-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border-radius: 17px;
+  background: #f6f5f8;
+}
+.book-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+  width: 104px;
+  height: 150px;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 13px 9px;
+  border-radius: 3px 7px 7px 3px;
+  color: #fff;
+  box-shadow: 2px 4px 9px #0002, inset 4px 0 5px #0002;
+  text-align: center;
+}
+.cover-midnight {
+  background: radial-gradient(ellipse at 50% 75%, #dba96a55, transparent 42%),
+    linear-gradient(145deg, #1e385e, #101729 70%, #263c5a);
+}
+.cover-rose {
+  background: linear-gradient(145deg, #e9b6bd, #a74e65);
+}
+.cover-green {
+  background: linear-gradient(145deg, #a8bf8d, #365f49);
+}
+.cover-ocean {
+  background: linear-gradient(145deg, #8dc9d8, #225d83 65%, #123c62);
+}
+.cover-small {
+  font-size: 6px;
+  letter-spacing: 1px;
+  line-height: 1.4;
+}
+.book-cover strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  line-height: 1.15;
+  letter-spacing: 0.3px;
+}
+.cover-author {
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+.cover-decoration {
+  font-size: 23px;
+}
+.books-reading-info {
+  flex: 1;
+  min-width: 0;
+}
+.books-reading-info h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.books-reading-info p {
+  margin: 0 0 15px;
+  color: #777780;
+  font-size: 12px;
+}
+.books-progress {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #dcdce2;
+}
+.books-progress span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: #e96b7b;
+}
+.books-reading-info small {
+  display: block;
+  margin-top: 7px;
+  color: #777780;
+  font-size: 10px;
+}
+.books-read-button {
+  margin-top: 12px;
+  padding: 6px 17px;
+  border: 0;
+  border-radius: 18px;
+  background: #e9e9ee;
+  color: #087aff;
+  font-weight: 650;
+  cursor: pointer;
+}
+.books-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.books-section-heading h2 {
+  margin-bottom: 13px;
+}
+.books-section-heading button {
+  border: 0;
+  background: transparent;
+  color: #087aff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.books-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 10px;
+}
+.library-book {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.library-book .book-cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 0.69;
+  padding: 12px 5px;
+}
+.library-book .book-cover strong {
+  font-size: clamp(11px, 3vw, 15px);
+}
+.library-book-title {
+  display: block;
+  margin-top: 7px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #242428;
+}
+.books-muted {
+  color: #8e8e93;
+  font-size: 13px;
+}
+.books-tabbar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 12px 4px 24px;
+  border-top: 1px solid #eeeef2;
+  background: rgba(250, 250, 252, 0.98);
+}
+.books-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: #8e8e93;
+  cursor: pointer;
+}
+.books-tab span {
+  font-size: 22px;
+  line-height: 1;
+}
+.books-tab small {
+  font-size: 9px;
+}
+.books-tab.active {
+  color: #e65a70;
+}
+.books-reader {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: none;
+  overflow-y: auto;
+  padding: 65px 25px 40px;
+  box-sizing: border-box;
+  background: #f8f1e5;
+  color: #29251f;
+}
+.books-reader.visible {
+  display: block;
+}
+.books-reader-close {
+  position: fixed;
+  top: 52px;
+  margin-left: -12px;
+  width: 35px;
+  height: 35px;
+  border: 0;
+  border-radius: 50%;
+  background: #e7dfd2;
+  color: #333;
+  font-size: 25px;
+  cursor: pointer;
+}
+.books-reader-page {
+  max-width: 360px;
+  margin: 35px auto;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.9;
+}
+.books-reader-page > small {
+  color: #82715e;
+  letter-spacing: 2px;
+}
+.books-reader-page h2 {
+  font-size: 30px;
+  line-height: 1.2;
+}
+.books-reader-divider {
+  width: 45px;
+  height: 2px;
+  margin: 22px 0;
+  background: #c3a982;
+}
+.books-demo-note {
+  margin-top: 35px;
+  color: #8d8170;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+}
+.books-home-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  z-index: 8;
+  width: 108px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  background: #222;
+}
+/*Book reader*/
+.books-reader {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 48px 17px 24px;
+  background: #eee8dc;
+  color: #302b25;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.books-reader.visible {
+  display: flex;
+}
+.reader-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.reader-toolbar button {
+  border: 0;
+  padding: 7px 0;
+  background: transparent;
+  color: #876b4c;
+  font-size: 13px;
+  cursor: pointer;
+}
+#readerPageCounter {
+  color: #81796f;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.reader-book-info {
+  text-align: center;
+  margin: 17px 0 10px;
+}
+.reader-book-info span {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: #a18a6d;
+}
+.reader-book-info h2 {
+  margin: 5px 0;
+  font-size: 21px;
+  font-weight: 400;
+}
+.reader-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  perspective: 1400px;
+  isolation: isolate;
+}
+.reader-paper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 30px 23px 35px;
+  border-radius: 3px 8px 8px 3px;
+  background: linear-gradient(90deg, #d9cfbd 0, #fdf9f0 5%, #fffdf7 100%);
+  box-shadow: 0 8px 24px #5d4a3020, inset 5px 0 8px #9b86621a;
+  backface-visibility: hidden;
+}
+.reader-page-content {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120,120,120,0.4) transparent;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  padding-right: 16px;
+  box-sizing: border-box;
+}
+.reader-page-content::-webkit-scrollbar {
+  width: 2px;
+}
+.reader-page-content::-webkit-scrollbar-thumb {
+  background: rgba(120,120,120,0.4);
+  border-radius: 10px;
+}
+.reader-page-content h3 {
+  margin: 5px 0 14px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 400;
+}
+.reader-page-content p {
+  margin: 0 0 9px;
+  text-align: justify;
+}
+.reader-page-content p.dialogue {
+  text-indent: 0;
+}
+.reader-page-content p.poem {
+  line-height: 1.7;
+}
+.reader-page-content p.quote {
+  margin-top: 14px;
+  text-align: center;
+  font-style: italic;
+}
+.reader-page-number {
+  position: absolute;
+  bottom: 13px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #a39a8d;
+  font-size: 10px;
+}
+.reader-flip-paper {
+  z-index: 2;
+  transform-origin: left center;
+  transform: rotateY(0deg);
+  opacity: 0;
+  pointer-events: none;
+}
+.reader-flip-paper.turn-forward {
+  opacity: 1;
+  animation: pageTurnForward 560ms cubic-bezier(.55,.08,.25,1) forwards;
+}
+.reader-flip-paper.turn-backward {
+  opacity: 1;
+  transform-origin: left center;
+  animation: pageTurnBackward 560ms cubic-bezier(.55,.08,.25,1) forwards;
+}
+@keyframes pageTurnForward {
+  0% {
+    transform: rotateY(0deg);
+    box-shadow: 0 0 0 transparent;
+  }
+  45% {
+    box-shadow: -14px 5px 20px #3c302020;
+  }
+  100% {
+    transform: rotateY(-180deg);
+    opacity: 0;
+    box-shadow: 0 0 0 transparent;
+  }
+}
+@keyframes pageTurnBackward {
+  0% {
+    transform: rotateY(-180deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotateY(0deg);
+    opacity: 0;
+  }
+}
+.reader-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.reader-controls button {
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: #806647;
+  font-size: 12px;
+  cursor: pointer;
+}
+.reader-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.reader-progress {
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #d5cabb;
+}
+#readerProgressFill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: #a88b65;
+  transition: width 300ms ease;
+}
+.reader-hint {
+  margin: 10px 0 0;
+  text-align: center;
+  color: #a09687;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10px;
+}
+.reader-home-indicator {
+  flex-shrink: 0;
+  align-self: center;
+  width: 108px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 10px;
+  background: #302b25;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reader-flip-paper.turn-forward,
+  .reader-flip-paper.turn-backward {
+    animation-duration: 1ms;
+  }
+  #readerProgressFill {
+    transition: none;
+  }
+}
+.reader-stage {
+  perspective: 1600px;
+  transform-style: preserve-3d;
+}
+.reader-paper {
+  transform-style: preserve-3d;
+}
+.reader-flip-paper {
+  z-index: 3;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+.reader-flip-paper.turn-forward {
+  animation: pageTurnForward 560ms cubic-bezier(.45,.05,.2,1) forwards;
+}
+.reader-flip-paper.turn-backward {
+  animation: pageTurnBackward 560ms cubic-bezier(.45,.05,.2,1) forwards;
+}
+@keyframes pageTurnForward {
+  from {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+  45% {
+    box-shadow: -12px 4px 18px #382a1b24;
+  }
+  to {
+    transform: rotateY(-180deg);
+    opacity: 0;
+  }
+}
+@keyframes pageTurnBackward {
+  from {
+    transform: rotateY(-180deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  to {
+    transform: rotateY(0deg);
+    opacity: 0;
+  }
+}
+/*Setiap halaman buku bisa di-scroll sendiri*/
+.book-page {
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+}
+/*Tampilan scrollbar*/
+/*Tampilan scrollbar lebih tipis dan ke kanan*/
+.book-page {
+  width: calc(100% + 12px);
+  margin-right: -12px;
+  padding-right: 12px;
+  scrollbar-width: thin;
+}
+.book-page::-webkit-scrollbar {
+  width: 2px;
+}
+.book-page::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 120, 0.42);
+  border-radius: 10px;
+}
+/*Pastikan halaman tidak memotong isi*/
+.book-page p {
+  overflow-wrap: break-word;
+}
+/*Library berisi 50 foto dengan thumbnail persegi.*/
+.photos-grid {
+  grid-auto-rows: max-content;
+}
+.photo-viewer-content img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/*=========================
+   APPLE MAPS STYLE
+=========================*/
+.maps-app {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f5f5f7;
+  color: #171719;
+  border-radius: inherit;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.maps-app.visible {
+  display: flex !important;
+}
+.maps-header {
+  position: relative;
+  z-index: 10;
+  padding: 48px 17px 13px;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 2px 12px #0000000c;
+}
+.maps-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 17px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.maps-back,
+.maps-profile {
+  border: 0;
+  background: transparent;
+  color: #1685ed;
+  font-size: 14px;
+  cursor: pointer;
+}
+.maps-profile {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #e8f2ff;
+  font-size: 13px;
+}
+.maps-search-box {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 43px;
+  padding: 0 12px;
+  border-radius: 13px;
+  background: #f0f0f2;
+  color: #8e8e93;
+}
+.maps-search-box span {
+  font-size: 23px;
+}
+.maps-search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #222;
+  font-size: 14px;
+}
+.maps-search-box button {
+  border: 0;
+  background: transparent;
+  color: #888;
+  font-size: 20px;
+  cursor: pointer;
+}
+.maps-city-switch {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.maps-city {
+  padding: 7px 15px;
+  border: 1px solid #e3e3e7;
+  border-radius: 20px;
+  background: white;
+  color: #555;
+  font-size: 12px;
+  cursor: pointer;
+}
+.maps-city.active {
+  border-color: #1685ed;
+  background: #1685ed;
+  color: white;
+}
+.apple-map {
+  position: absolute;
+  top: 165px;
+  right: 0;
+  bottom: 190px;
+  left: 0;
+  z-index: 1;
+  background: #e9eee7;
+  overflow: hidden;
+}
+.apple-map .leaflet-control-attribution {
+  font-size: 8px;
+}
+.maps-floating-controls {
+  position: absolute;
+  right: 13px;
+  bottom: 205px;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.maps-floating-controls button {
+  width: 39px;
+  height: 39px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: #1685ed;
+  box-shadow: 0 2px 9px #0002;
+  font-size: 22px;
+  cursor: pointer;
+}
+.maps-place-card {
+  position: absolute;
+  z-index: 600;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 190px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: 10px 17px 30px;
+  border-radius: 20px 20px 0 0;
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 -3px 18px #00000012;
+}
+.maps-card-handle {
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 13px;
+  border-radius: 5px;
+  background: #d2d2d7;
+}
+.maps-card-label {
+  margin: 0 0 5px;
+  color: #8e8e93;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.maps-place-card h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+.maps-place-card > p:not(.maps-card-label) {
+  margin: 5px 0 12px;
+  color: #777;
+  font-size: 11px;
+}
+.maps-places {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    padding: 12px 16px 25px;
+    box-sizing: border-box;
+}
+.maps-place-item {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #e8e8e8;
+    border-radius: 16px;
+    background: #fff;
+    text-align: left;
+    cursor: pointer;
+}
+
+.maps-place-photo {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    background: #eee;
+}
+.maps-place-content {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 13px 15px 16px;
+}
+.maps-place-name {
+    font-size: 16px;
+    font-weight: 650;
+    color: #222;
+}
+.maps-place-category {
+    font-size: 12px;
+    color: #777;
+}
+.maps-place-item:active {
+  background: #eaf3ff;
+}
+.maps-place-address,
+.maps-place-description,
+.maps-place-hours,
+.maps-place-phone {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #555;
+}
+.maps-home-indicator {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  z-index: 700;
+  width: 105px;
+  height: 4px;
+  border-radius: 5px;
+  background: #222;
+  transform: translateX(-50%);
+}
+@media (max-height: 700px) {
+  .maps-header {
+    padding-top: 35px;
+  }
+  .apple-map {
+    inset-top: 0;
+    top: 152px;
+    bottom: 175px;
+  }
+  .maps-place-card {
+    height: 175px;
+  }
+  .maps-floating-controls {
+    bottom: 188px;
+  }
+}
+/*=========================
+   APPLE MAIL APP
+=========================*/
+.mail-app {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  overflow: hidden;
+  background: #f5f5f7;
+  color: #171719;
+  border-radius: inherit;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.mail-app.visible {
+  display: block;
+}
+.mail-page {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f5f5f7;
+}
+.mail-page.active {
+  display: flex;
+}
+.mail-header {
+  flex-shrink: 0;
+  padding: 48px 18px 12px;
+  background: #f5f5f7;
+}
+.mail-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #1685ed;
+  font-size: 14px;
+  font-weight: 600;
+}
+.mail-compose-btn {
+  border: 0;
+  background: transparent;
+  color: #1685ed;
+  font-size: 25px;
+  cursor: pointer;
+}
+.mail-header h1 {
+  margin: 12px 0 16px;
+  font-size: 32px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+.mail-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 11px;
+  border-radius: 11px;
+  background: #e8e8ed;
+  color: #888;
+}
+.mail-search span {
+  font-size: 23px;
+}
+.mail-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #222;
+}
+.mail-search button {
+  border: 0;
+  background: transparent;
+  font-size: 20px;
+  color: #888;
+  cursor: pointer;
+}
+.mail-filter {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.mail-filter-btn {
+  padding: 6px 13px;
+  border: 1px solid #dedee3;
+  border-radius: 18px;
+  background: white;
+  color: #666;
+  font-size: 11px;
+  cursor: pointer;
+}
+.mail-filter-btn.active {
+  background: #1685ed;
+  border-color: #1685ed;
+  color: white;
+}
+.mail-message-container {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 14px 10px;
+  scrollbar-width: none;
+}
+.mail-message-container::-webkit-scrollbar {
+  display: none;
+}
+.mail-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px 4px;
+  border-bottom: 1px solid #e4e4e8;
+  cursor: pointer;
+}
+.mail-message:active {
+  background: #e9edf3;
+}
+.mail-avatar {
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a8c8f2, #598dd5);
+  color: white;
+  font-size: 18px;
+  font-weight: 650;
+}
+.mail-message-content {
+  flex: 1;
+  min-width: 0;
+}
+.mail-message-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+}
+.mail-message-name {
+  overflow: hidden;
+  color: #25252a;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mail-message-date {
+  flex-shrink: 0;
+  color: #888;
+  font-size: 10px;
+}
+.mail-message-subject {
+  margin-top: 4px;
+  overflow: hidden;
+  color: #333;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mail-message-preview {
+  margin-top: 4px;
+  display: -webkit-box;
+  overflow: hidden;
+  color: #888;
+  font-size: 11px;
+  line-height: 1.4;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.mail-message.unread .mail-message-name,
+.mail-message.unread .mail-message-subject {
+  font-weight: 800;
+}
+.mail-message.unread .mail-message-name::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #1685ed;
+}
+.mail-message-star {
+  margin-left: 5px;
+  color: #f5ae35;
+}
+.mail-empty {
+  display: none;
+  padding: 55px 0;
+  color: #999;
+  text-align: center;
+  font-size: 14px;
+}
+.mail-empty.show {
+  display: block;
+}
+.mail-tabbar {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 68px;
+  padding-bottom: 14px;
+  background: rgba(255,255,255,.97);
+  border-top: 1px solid #e6e6e9;
+}
+.mail-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: #8e8e93;
+  cursor: pointer;
+}
+.mail-tab span {
+  font-size: 21px;
+}
+.mail-tab small {
+  font-size: 9px;
+}
+.mail-tab.active {
+  color: #1685ed;
+}
+/*DETAIL*/
+.mail-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 49px 17px 15px;
+  background: #f5f5f7;
+}
+.mail-detail-header button {
+  border: 0;
+  background: transparent;
+  color: #1685ed;
+  font-size: 16px;
+  cursor: pointer;
+}
+.mail-detail-header div {
+  display: flex;
+  gap: 18px;
+}
+.mail-detail-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 15px 19px;
+  background: white;
+}
+.mail-detail-category {
+  color: #999;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.mail-detail-content h2 {
+  margin: 8px 0 20px;
+  font-size: 25px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.mail-sender {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+.mail-sender-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.mail-sender-info strong {
+  font-size: 13px;
+}
+.mail-sender-info span,
+.mail-sender-info small {
+  color: #888;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+#mailStarToggle {
+  border: 0;
+  background: transparent;
+  color: #e9ad32;
+  font-size: 24px;
+  cursor: pointer;
+}
+.mail-recipient {
+  padding: 13px 0;
+  color: #888;
+  font-size: 11px;
+}
+.mail-body {
+  padding: 12px 0 25px;
+  color: #333;
+  font-size: 14px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.mail-reply-bar {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px 30px;
+  background: white;
+  border-top: 1px solid #eee;
+}
+.mail-reply-bar button {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #1685ed;
+  border-radius: 20px;
+  background: white;
+  color: #1685ed;
+  font-size: 12px;
+  cursor: pointer;
+}
+/*COMPOSE*/
+.mail-compose-page {
+  background: white;
+}
+.mail-compose-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 49px 16px 16px;
+  border-bottom: 1px solid #eee;
+}
+.mail-compose-header button {
+  border: 0;
+  background: transparent;
+  color: #1685ed;
+  font-size: 13px;
+  cursor: pointer;
+}
+.mail-compose-header strong {
+  font-size: 15px;
+}
+.mail-compose-header #mailSend {
+  font-weight: 700;
+}
+.mail-compose-fields {
+  padding: 5px 17px;
+}
+.mail-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 45px;
+  border-bottom: 1px solid #eee;
+}
+.mail-field label {
+  width: 66px;
+  color: #888;
+  font-size: 13px;
+}
+.mail-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  font-size: 13px;
+  color: #222;
+}
+.mail-compose-body {
+  flex: 1;
+  min-height: 100px;
+  resize: none;
+  padding: 17px;
+  border: 0;
+  outline: none;
+  background: white;
+  color: #222;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.mail-compose-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 17px 35px;
+  border-top: 1px solid #eee;
+  color: #1685ed;
+}
+.mail-compose-toolbar button {
+  border: 0;
+  background: transparent;
+  color: #1685ed;
+  font-size: 12px;
+  cursor: pointer;
+}
+/*MORE FOLDERS*/
+.mail-more-page > .mail-header > button {
+  border: 0;
+  background: transparent;
+  color: #1685ed;
+  font-size: 14px;
+}
+.mail-folder-list {
+  margin: 10px 15px;
+  overflow-y: auto;
+  border-radius: 13px;
+  background: white;
+}
+.mail-folder-list button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-bottom: 1px solid #eee;
+  background: transparent;
+  text-align: left;
+  font-size: 17px;
+  cursor: pointer;
+}
+.mail-folder-list button span {
+  color: #222;
+  font-size: 14px;
+}
+/*HOME INDICATOR*/
+.mail-home-indicator {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  z-index: 900;
+  width: 105px;
+  height: 4px;
+  border-radius: 5px;
+  background: #222;
+  transform: translateX(-50%);
+}
+.mail-back-home {
+  border: none;
+  background: transparent;
+  color: #1685ed;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+/*=========================
+   APPLE NOTES
+=========================*/
+.notes-app {
+  position: absolute;
+  inset: 0;
+  z-index: 110;
+  display: none;
+  overflow: hidden;
+  background: #f2f2f7;
+  color: #1c1c1e;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.notes-app.visible {
+  display: block;
+}
+.notes-page {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f2f2f7;
+}
+.notes-page.active {
+  display: flex;
+}
+.notes-header {
+  padding: 52px 22px 12px;
+  flex-shrink: 0;
+}
+.notes-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.notes-home,
+.notes-new,
+.notes-editor-header button {
+  border: none;
+  background: transparent;
+  color: #d4a900;
+  font-size: 16px;
+  cursor: pointer;
+}
+.notes-home {
+  font-weight: 500;
+}
+.notes-new {
+  font-size: 27px;
+}
+.notes-header h1 {
+  font-size: 35px;
+  font-weight: 750;
+  letter-spacing: -1.5px;
+  margin: 0;
+}
+#notesCount {
+  color: #8e8e93;
+  font-size: 12px;
+  margin: 5px 0 17px;
+}
+.notes-search {
+  height: 37px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  background: #e3e3e8;
+  border-radius: 11px;
+  color: #8e8e93;
+}
+.notes-search span {
+  font-size: 20px;
+}
+.notes-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  color: #1c1c1e;
+}
+.notes-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 22px;
+}
+.notes-item {
+  position: relative;
+  padding: 14px 2px;
+  border-bottom: 1px solid #d5d5da;
+  cursor: pointer;
+}
+.notes-item h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+  font-weight: 650;
+  color: #1c1c1e;
+}
+.notes-item p {
+  margin: 0;
+  font-size: 13px;
+  color: #8e8e93;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.notes-item small {
+  display: block;
+  color: #8e8e93;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+.notes-footer {
+  height: 55px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  background: rgba(242, 242, 247, 0.96);
+  color: #8e8e93;
+  font-size: 11px;
+}
+.notes-footer button {
+  border: none;
+  background: transparent;
+  color: #d4a900;
+  font-size: 13px;
+  font-weight: 600;
+}
+/*Editor*/
+.notes-editor-header {
+  height: 100px;
+  flex-shrink: 0;
+  padding: 52px 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.notes-editor-header button {
+  font-size: 16px;
+}
+.notes-editor-header div {
+  display: flex;
+  gap: 18px;
+}
+.notes-editor-info {
+  text-align: center;
+  color: #8e8e93;
+  font-size: 11px;
+  padding: 12px 0 20px;
+}
+.notes-title {
+  flex-shrink: 0;
+  width: calc(100% - 44px);
+  margin: 0 22px 10px;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 27px;
+  font-weight: 750;
+  color: #1c1c1e;
+}
+.notes-content {
+  flex: 1;
+  width: calc(100% - 44px);
+  margin: 0 22px;
+  padding: 0;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #1c1c1e;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.notes-editor-footer {
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 22px;
+  color: #8e8e93;
+  font-size: 12px;
+}
+.notes-empty {
+  text-align: center;
+  color: #8e8e93;
+  padding: 45px 10px;
+  font-size: 13px;
+}
+.notes-delete {
+  color: #ff3b30 !important;
+  font-size: 19px !important;
+  margin-right: 2px;
+}
+/*=========================
+   APPLE CLOCK
+=========================*/
+.clock-app {
+  position: absolute;
+  inset: 0;
+  z-index: 110;
+  display: none;
+  background: #000;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+.clock-app.visible {
+  display: flex;
+  flex-direction: column;
+}
+.clock-header {
+  padding: 52px 22px 15px;
+  flex-shrink: 0;
+}
+.clock-header button {
+  border: none;
+  background: transparent;
+  color: #ff9f0a;
+  font-size: 16px;
+}
+.clock-header h1 {
+  font-size: 32px;
+  margin: 20px 0 0;
+  letter-spacing: -1px;
+}
+.clock-page {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 22px 20px;
+}
+.clock-page.active {
+  display: block;
+}
+/*World Clock*/
+.world-clock-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 0;
+  border-bottom: 1px solid #292929;
+}
+.world-clock-city {
+  color: #999;
+  font-size: 13px;
+}
+.world-clock-name {
+  font-size: 19px;
+  margin-top: 4px;
+}
+.world-clock-time {
+  font-size: 34px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+.world-clock-date {
+  color: #999;
+  text-align: right;
+  font-size: 12px;
+}
+/*Alarm*/
+.clock-alarm-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22px;
+  padding: 10px 0 18px;
+}
+.clock-alarm-top button {
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  background: #ff9f0a;
+  color: #000;
+  font-size: 25px;
+}
+.alarm-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid #292929;
+}
+.alarm-time {
+  font-size: 39px;
+  font-weight: 300;
+}
+.alarm-label {
+  color: #999;
+  font-size: 12px;
+}
+.alarm-toggle {
+  width: 48px;
+  height: 29px;
+  accent-color: #30d158;
+}
+/*Stopwatch*/
+.stopwatch-display,
+.timer-display {
+  text-align: center;
+  font-size: 65px;
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+  margin-top: 85px;
+  letter-spacing: -2px;
+}
+.stopwatch-controls {
+  display: flex;
+  justify-content: space-between;
+  margin: 65px 10px 30px;
+}
+.stopwatch-controls button,
+#timerStart,
+#timerCancel {
+  border: none;
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  font-size: 14px;
+  background: #242424;
+  color: #fff;
+}
+#stopwatchStart {
+  background: #123d26;
+  color: #30d158;
+}
+#stopwatchReset {
+  color: #999;
+}
+.stopwatch-lap {
+  padding: 13px 0;
+  border-top: 1px solid #292929;
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+/*Timer*/
+.timer-display {
+  margin-top: 45px;
+}
+.timer-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 35px 0;
+}
+.timer-inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+}
+.timer-inputs input {
+  width: 65px;
+  padding: 12px 3px;
+  border: 1px solid #444;
+  border-radius: 10px;
+  background: #1c1c1e;
+  color: white;
+  text-align: center;
+  font-size: 20px;
+}
+#timerStart,
+#timerCancel {
+  display: inline-block;
+  margin: 10px 8px;
+  width: 85px;
+  height: 85px;
+}
+#timerStart {
+  background: #123d26;
+  color: #30d158;
+}
+#timerCancel {
+  background: #292929;
+  color: #ff453a;
+}
+/*Bottom Tabbar*/
+.clock-tabbar {
+  flex-shrink: 0;
+  height: 72px;
+  padding-bottom: 8px;
+  background: #171717;
+  border-top: 1px solid #292929;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+.clock-tabbar button {
+  border: none;
+  background: transparent;
+  color: #999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 21px;
+}
+.clock-tabbar button span {
+  font-size: 10px;
+}
+.clock-tabbar button.active {
+  color: #ff9f0a;
+}
+/*=========================
+   APPLE WEATHER
+=========================*/
+.weather-app {
+  position: absolute;
+  inset: 0;
+  z-index: 110;
+  display: none;
+  overflow: hidden;
+  color: white;
+  background: linear-gradient(180deg, #3478b9 0%, #5d9bd0 45%, #a9c8df 100%);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.weather-app.visible {
+  display: flex;
+  flex-direction: column;
+}
+.weather-header {
+  height: 85px;
+  flex-shrink: 0;
+  padding: 49px 20px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.weather-header button {
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+.weather-header #weatherLocationButton {
+  font-size: 23px;
+}
+.weather-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 5px 17px 35px;
+  scrollbar-width: none;
+}
+.weather-scroll::-webkit-scrollbar {
+  display: none;
+}
+.weather-current {
+  text-align: center;
+  padding: 12px 0 28px;
+  text-shadow: 0 2px 12px rgba(0,0,0,.12);
+}
+.weather-current h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 400;
+}
+.weather-current p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: rgba(255,255,255,.9);
+}
+.weather-temperature {
+  font-size: 90px;
+  line-height: 1.15;
+  font-weight: 200;
+  letter-spacing: -5px;
+}
+.weather-current #weatherHighLow {
+  font-size: 15px;
+  font-weight: 500;
+}
+.weather-card {
+  padding: 17px;
+  margin-bottom: 12px;
+  border-radius: 19px;
+  background: rgba(35, 75, 115, .28);
+  border: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.weather-card h3,
+.weather-detail-card span {
+  margin: 0 0 15px;
+  color: rgba(255,255,255,.7);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .7px;
+}
+.weather-hourly {
+  display: flex;
+  gap: 21px;
+  overflow-x: auto;
+  padding: 4px 0 8px;
+  scrollbar-width: none;
+}
+.weather-hourly::-webkit-scrollbar {
+  display: none;
+}
+.weather-hour-item {
+  min-width: 39px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  font-size: 13px;
+}
+.weather-hour-item .hour-icon {
+  font-size: 23px;
+}
+.weather-hour-item strong {
+  font-size: 16px;
+  font-weight: 550;
+}
+.weather-hour-item small {
+  color: rgba(255,255,255,.7);
+  font-size: 11px;
+}
+.weather-day {
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: 1fr 35px 35px 1fr;
+  gap: 8px;
+  align-items: center;
+  border-top: 1px solid rgba(255,255,255,.13);
+  font-size: 13px;
+}
+.weather-day-name {
+  font-weight: 550;
+}
+.weather-day-icon {
+  font-size: 19px;
+  text-align: center;
+}
+.weather-day-low {
+  color: rgba(255,255,255,.65);
+  text-align: right;
+}
+.weather-temp-bar {
+  height: 5px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.22);
+  overflow: hidden;
+}
+.weather-temp-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #75d5e8, #ffd36a);
+}
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 15px;
+}
+.weather-detail-card {
+  min-height: 100px;
+  padding: 15px;
+  border-radius: 17px;
+  background: rgba(35, 75, 115, .28);
+  border: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.weather-detail-card span {
+  margin: 0;
+}
+.weather-detail-card strong {
+  font-size: 25px;
+  font-weight: 450;
+}
+.weather-detail-card small {
+  color: rgba(255,255,255,.7);
+  font-size: 11px;
+}
+.weather-updated {
+  text-align: center;
+  color: rgba(255,255,255,.7);
+  font-size: 11px;
+  padding: 10px;
+}
+/*City Panel*/
+.weather-city-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: none;
+  flex-direction: column;
+  padding: 55px 20px 25px;
+  background: #192b40;
+  overflow-y: auto;
+}
+.weather-city-panel.visible {
+  display: flex;
+}
+.weather-city-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.weather-city-panel-header h2 {
+  font-size: 23px;
+}
+.weather-city-panel-header button,
+.weather-city-search button {
+  border: none;
+  background: transparent;
+  color: #8ecbff;
+  font-size: 15px;
+}
+.weather-city-search {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0;
+}
+.weather-city-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #31445a;
+  color: white;
+  outline: none;
+}
+.weather-city-row {
+  padding: 17px 5px;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  cursor: pointer;
+}
+.weather-city-row small {
+  display: block;
+  color: #aab9c8;
+  margin-top: 4px;
+}
+/*=========================
+   APPLE REMINDERS
+=========================*/
+.reminders-app {
+  position: absolute;
+  inset: 0;
+  z-index: 110;
+  display: none;
+  overflow: hidden;
+  background: #f2f2f7;
+  color: #1c1c1e;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.reminders-app.visible {
+  display: block;
+}
+.reminders-page {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 0 22px 25px;
+  background: #f2f2f7;
+}
+.reminders-page.active {
+  display: flex;
+}
+.reminders-header {
+  padding-top: 52px;
+}
+.reminders-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.reminders-topbar button,
+.reminders-list-header button,
+.reminders-editor-header button {
+  border: none;
+  background: transparent;
+  color: #1685ed;
+  font-size: 15px;
+  cursor: pointer;
+}
+.reminders-header h1 {
+  margin: 24px 0 3px;
+  font-size: 35px;
+  font-weight: 750;
+  letter-spacing: -1.4px;
+}
+.reminders-header > p {
+  margin: 0 0 22px;
+  color: #8e8e93;
+  font-size: 13px;
+}
+/*Smart Lists*/
+.reminders-smart-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+.reminders-smart-card {
+  min-height: 112px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: #fff;
+  border: none;
+  border-radius: 17px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.035);
+  cursor: pointer;
+}
+.smart-icon {
+  font-size: 23px;
+  font-weight: 700;
+}
+.today-icon {
+  color: #3478f6;
+}
+.scheduled-icon {
+  color: #ef9b28;
+}
+.all-icon {
+  color: #8e8e93;
+}
+.completed-icon {
+  color: #34a853;
+}
+.reminders-smart-card strong {
+  margin-top: 5px;
+  font-size: 23px;
+}
+.reminders-smart-card small {
+  color: #8e8e93;
+  font-size: 12px;
+}
+/*Lists*/
+.reminders-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.reminders-section-heading h2 {
+  font-size: 21px;
+  margin: 0;
+}
+.reminders-section-heading button {
+  border: none;
+  background: transparent;
+  color: #1685ed;
+  font-size: 27px;
+}
+.reminders-list-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px;
+  background: white;
+  border-radius: 14px;
+  margin-bottom: 9px;
+  cursor: pointer;
+}
+.reminders-list-color {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8efff;
+  color: #3478f6;
+  font-size: 18px;
+}
+.reminders-list-info {
+  flex: 1;
+}
+.reminders-list-info strong {
+  display: block;
+  font-size: 15px;
+}
+.reminders-list-info small {
+  color: #8e8e93;
+  font-size: 11px;
+}
+.reminders-list-number {
+  color: #8e8e93;
+  font-size: 18px;
+}
+.reminders-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding: 25px 0 5px;
+  color: #8e8e93;
+  font-size: 11px;
+}
+.reminders-footer button {
+  border: none;
+  background: transparent;
+  color: #1685ed;
+  font-weight: 600;
+  font-size: 13px;
+}
+/*List Detail*/
+.reminders-list-header {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 52px;
+  margin-bottom: 30px;
+}
+.reminders-list-header button {
+  font-size: 15px;
+}
+#remindersListTitle {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 750;
+}
+#remindersListSubtitle {
+  margin: 5px 0 20px;
+  color: #8e8e93;
+  font-size: 13px;
+}
+.reminder-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 15px 0;
+  border-bottom: 1px solid #d8d8dd;
+}
+.reminder-check {
+  width: 21px;
+  height: 21px;
+  accent-color: #3478f6;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.reminder-row-content {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+.reminder-row-content strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 550;
+}
+.reminder-row-content p {
+  margin: 5px 0 0;
+  color: #8e8e93;
+  font-size: 12px;
+}
+.reminder-row-content small {
+  display: block;
+  margin-top: 5px;
+  color: #e49a26;
+  font-size: 11px;
+}
+.reminder-completed strong {
+  color: #8e8e93;
+  text-decoration: line-through;
+}
+.reminders-add-item {
+  border: none;
+  background: transparent;
+  color: #1685ed;
+  text-align: left;
+  font-size: 15px;
+  padding: 17px 0;
+}
+/*Editor*/
+.reminders-editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 52px;
+  padding-bottom: 25px;
+}
+.reminders-editor-header strong {
+  font-size: 15px;
+}
+.reminders-editor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.reminder-title-input,
+.reminder-notes-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: white;
+  outline: none;
+  font-family: inherit;
+  font-size: 15px;
+}
+.reminder-title-input {
+  font-weight: 600;
+}
+.reminder-notes-input {
+  min-height: 95px;
+  resize: vertical;
+}
+.reminder-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 13px;
+  border-radius: 12px;
+  background: white;
+  font-size: 14px;
+}
+.reminder-option input,
+.reminder-option select {
+  max-width: 55%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #1685ed;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: right;
+}
+.reminder-delete {
+  margin-top: 20px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: white;
+  color: #ff3b30;
+  font-size: 15px;
+}
+/*=========================
+   APPLE TV
+=========================*/
+.tv-app {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  overflow: hidden;
+  background: #080808;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.tv-app.visible {
+  display: block;
+}
+.tv-page {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  background: #080808;
+  scrollbar-width: none;
+}
+.tv-page::-webkit-scrollbar {
+  display: none;
+}
+.tv-hidden {
+  display: none !important;
+}
+/*HEADER*/
+.tv-header {
+  height: 58px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(8,8,8,.92);
+  backdrop-filter: blur(20px);
+}
+.tv-home,
+.tv-back {
+  border: none;
+  background: none;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+.tv-brand {
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -1.5px;
+}
+.tv-brand span,
+.tv-player-header span span {
+  color: #aaa;
+}
+.tv-profile {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #777;
+  background: #333;
+  color: white;
+}
+/*TABS*/
+.tv-tabs {
+  position: sticky;
+  top: 58px;
+  z-index: 19;
+  display: flex;
+  gap: 24px;
+  padding: 13px 20px;
+  overflow-x: auto;
+  background: rgba(8,8,8,.94);
+  backdrop-filter: blur(20px);
+}
+.tv-tab {
+  white-space: nowrap;
+  border: none;
+  background: none;
+  color: #888;
+  font-size: 14px;
+  padding: 5px 0;
+}
+.tv-tab.active {
+  color: white;
+  font-weight: 700;
+  border-bottom: 2px solid white;
+}
+/*HERO*/
+.tv-hero {
+  position: relative;
+  height: 470px;
+  overflow: hidden;
+  background: linear-gradient(135deg,#172d40,#5a384d,#111);
+}
+.tv-hero-image {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,#080808 0%,transparent 80%),
+    linear-gradient(90deg,rgba(0,0,0,.65),transparent);
+}
+.tv-hero-info {
+  position: absolute;
+  left: 22px;
+  bottom: 35px;
+  z-index: 2;
+}
+.tv-original-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  color: #ddd;
+}
+.tv-hero-info h1 {
+  font-size: 36px;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  margin: 12px 0;
+}
+.tv-hero-info p {
+  font-size: 14px;
+  color: #ccc;
+}
+.tv-hero-button,
+.tv-play-button {
+  border: none;
+  border-radius: 9px;
+  padding: 12px 23px;
+  background: white;
+  color: black;
+  font-weight: 700;
+  margin-top: 12px;
+}
+/*SECTIONS*/
+.tv-content {
+  padding-bottom: 35px;
+}
+.tv-section {
+  padding: 22px 0 5px 18px;
+}
+.tv-section h2 {
+  font-size: 19px;
+  letter-spacing: -.4px;
+  margin: 0 0 14px;
+}
+.tv-horizontal-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-right: 18px;
+  scrollbar-width: none;
+}
+.tv-horizontal-row::-webkit-scrollbar {
+  display: none;
+}
+/*POSTERS*/
+.tv-card {
+  flex: 0 0 145px;
+  cursor: pointer;
+}
+.tv-poster {
+  width: 145px;
+  height: 205px;
+  border-radius: 11px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  box-sizing: border-box;
+  background: linear-gradient(145deg,#52677b,#172332);
+}
+.tv-poster-title {
+  font-size: 18px;
+  font-weight: 800;
+  text-shadow: 0 2px 10px #000;
+}
+.tv-card h3 {
+  font-size: 13px;
+  margin: 9px 0 3px;
+}
+.tv-card p {
+  font-size: 11px;
+  color: #999;
+  margin: 0;
+}
+/*DETAIL*/
+.tv-detail-banner {
+  height: 300px;
+  position: relative;
+  background: linear-gradient(140deg,#34485c,#73546b,#101010);
+}
+.tv-detail-banner .tv-back {
+  position: absolute;
+  top: 20px;
+  left: 18px;
+  font-size: 25px;
+}
+.tv-detail-content {
+  padding: 22px;
+}
+.tv-detail-content h1 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+.tv-detail-content p {
+  color: #aaa;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.tv-add-button {
+  display: block;
+  background: #303030;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 9px;
+  margin-top: 12px;
+}
+/*PLAYER*/
+.tv-player-header {
+  height: 55px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: #080808;
+}
+.tv-player-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: black;
+  margin-top: 30vh;
+  transform: translateY(-50%);
+}
+.tv-player-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#tvVideoPlaceholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #aaa;
+  background: #111;
+}
+#tvVideoPlaceholder span {
+  font-size: 35px;
+}
+.tv-card-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.spotify-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#errorMessage {
+    display: block;
+    min-height: 20px;
+    margin-top: 0px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: #ff4d4f;
+    letter-spacing: 0.3px;
+}
+
+/* Status bar default */
+.status-bar {
+    color: white;
+    transition: color 0.3s ease;
+}
+
+/* Saat menu memiliki background putih */
+.status-bar.dark {
+    color: black;
+}
+
+/* Warna Dynamic Island tetap hitam */
+.status-bar .island {
+    background: #000;
+}
+
+/* Pastikan status bar selalu berada di atas menu */
+#phone > .status-bar {
+  position: absolute;
+  z-index: 100 !important;
+  color: white;
+  transition: color 0.3s ease;
+}
+
+/* Status bar hitam saat membuka menu berlatar putih */
+#phone:has(#calendarApp.visible) > .status-bar,
+#phone:has(#photosApp.visible) > .status-bar {
+  color: #000 !important;
+}
+
+/* Dynamic Island tetap hitam */
+#phone > .status-bar .island {
+  background: #000;
+}
+/* Status bar selalu berada di atas aplikasi */
+.phone > .status-bar {
+  z-index: 1000 !important;
+}
+
+/* Status bar hitam pada aplikasi tertentu */
+.phone:has(
+  #mailApp.visible,
+  #mapsApp.visible,
+  #notesApp.visible,
+  #remindersApp.visible,
+  #booksApp.visible
+) > .status-bar {
+  color: #000 !important;
+}
+
+/* Jam dan ikon ikut berwarna hitam */
+.phone:has(
+  #mailApp.visible,
+  #mapsApp.visible,
+  #notesApp.visible,
+  #remindersApp.visible,
+  #booksApp.visible
+) > .status-bar #statusTime,
+.phone:has(
+  #mailApp.visible,
+  #mapsApp.visible,
+  #notesApp.visible,
+  #remindersApp.visible,
+  #booksApp.visible
+) > .status-bar .status-icons {
+  color: #000 !important;
+}
+
+/* Dynamic Island tetap hitam */
+.phone > .status-bar .island {
+  background: #000 !important;
+}
+
+/* Samakan tombol Home Inbox dengan Calendar */
+.mail-back-home {
+  border: 0 !important;
+  background: transparent !important;
+  color: #087aff !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* Samakan posisi baris header */
+.mail-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Tombol Compose tetap di kanan */
+.mail-compose-btn {
+  border: 0;
+  background: transparent;
+  color: #087aff;
+  font-size: 25px;
+  cursor: pointer;
+  padding: 0;
+}
+.maps-place-card {
+  position: absolute;
+  z-index: 600;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 190px;
+  max-height: 85%;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  padding: 0 17px 25px;
+  background: rgba(255,255,255,.98);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -4px 20px rgba(0,0,0,.12);
+
+  transition: height .38s cubic-bezier(.22,.8,.25,1);
+}
+
+.maps-place-card.dragging {
+  transition: none;
+}
+
+.maps-card-handle {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+}
+
+.maps-card-handle span {
+  width: 38px;
+  height: 5px;
+  border-radius: 10px;
+  background: #c7c7cc;
+}
+
+.maps-panel-content {
+  height: calc(100% - 34px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.maps-detail-view {
+  display: none;
+  padding-bottom: 35px;
+}
+
+.maps-detail-view.active {
+  display: block;
+}
+
+.maps-detail-back {
+  border: none;
+  background: transparent;
+  color: #1685ed;
+  font-size: 14px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+
+.maps-detail-photo {
+  height: 180px;
+  border-radius: 16px;
+  background: #edf0f2;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+
+.maps-detail-view h2 {
+  font-size: 23px;
+  margin: 8px 0;
+}
+
+.maps-detail-view p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.maps-detail-actions {
+  display: flex;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.maps-detail-actions button {
+  border: none;
+  border-radius: 12px;
+  padding: 11px 18px;
+  background: #edf5ff;
+  color: #1685ed;
+}
+/* ==============================
+   MAPS DETAIL LOCATION
+============================== */
+
+.maps-place-card.has-detail {
+    height: 85% !important;
+    max-height: 85%;
+}
+
+.maps-panel-content {
+    height: calc(100% - 34px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #c7c7cc transparent;
+}
+
+.maps-detail-view {
+    display: none;
+    padding: 0 0 35px;
+}
+
+.maps-detail-back {
+    display: block;
+    padding: 8px 0 13px;
+    border: none;
+    background: transparent;
+    color: #1685ed;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.maps-detail-photo {
+    width: 100%;
+    height: 200px;
+    margin-bottom: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #f0f0f2;
+    color: #888;
+    font-size: 28px;
+}
+
+.maps-detail-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.maps-detail-view h2 {
+    margin: 5px 0;
+    color: #171719;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.maps-detail-rating {
+    margin: 5px 0 18px;
+    color: #777;
+    font-size: 13px;
+}
+
+.maps-detail-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 16px 2px;
+    border-top: 1px solid #ededf0;
+}
+
+.maps-detail-icon {
+    flex: 0 0 25px;
+    color: #1685ed;
+    font-size: 20px;
+    text-align: center;
+}
+
+.maps-detail-section strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #222;
+    font-size: 14px;
+}
+
+.maps-detail-section p {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Animasi panel */
+.maps-place-card {
+    transition: height .38s cubic-bezier(.22,.8,.25,1);
+}
+
+.maps-place-card.dragging {
+    transition: none;
+}
+
+.maps-detail-view {
+    display: none;
+}
+
+.maps-place-card.has-detail {
+    height: 85% !important;
+    max-height: 85%;
+}
+
+.unlocked-screen {
+  background: transparent !important;
+}
+
+.maps-detail-hero {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    border-radius: 17px;
+    background: #e9e9ed;
+}
+
+.maps-detail-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.maps-detail-body {
+    padding: 16px;
+}
+
+.maps-detail-body h2 {
+    margin: 8px 0;
+    font-size: 23px;
+}
+
+.maps-detail-rating {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    margin: 12px 0;
+}
+
+.maps-detail-actions {
+    display: flex;
+    gap: 9px;
+    margin: 16px 0;
+}
+
+.maps-detail-actions button {
+    flex: 1;
+    padding: 11px 5px;
+    border: 0;
+    border-radius: 12px;
+    background: #e8f1ff;
+    color: #087aff;
+    font-weight: 600;
+}
+
+.maps-detail-info p {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+#mapsDetailGallery {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding: 8px 0;
+}
+
+#mapsDetailGallery img {
+    flex: 0 0 130px;
+    width: 130px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.maps-review-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+.maps-detail-back {
+    border: none;
+    background: transparent;
+    color: #007aff;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 16px;
+    cursor: pointer;
+}
+.maps-detail-gallery {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.maps-detail-gallery img {
+    width: 220px;
+    height: 150px;
+    flex: 0 0 auto;
+    object-fit: cover;
+    border-radius: 14px;
+}
+#mapsDetailGallery {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 10px 0 16px;
+    scroll-snap-type: x mandatory;
+}
+
+#mapsDetailGallery img {
+    width: 230px;
+    height: 155px;
+    flex: 0 0 230px;
+    object-fit: cover;
+    border-radius: 14px;
+    scroll-snap-align: start;
+}
+
+
+/* FIX: Passcode tidak boleh tertinggal setelah login */
+.passcode-screen {
+    z-index: 9;
+    visibility: hidden;
+}
+
+.passcode-screen.visible {
+    visibility: visible;
+}
+
+/* Home Screen tampil di bawah Passcode */
+.unlocked-screen {
+    z-index: 8;
+}
+
+
+/* Zoom in Home Screen setelah login */
+@keyframes homeZoomIn {
+    0% {
+        transform: scale(0.88);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.unlocked-screen.visible {
+    animation: homeZoomIn 0.45s cubic-bezier(.22,.8,.25,1) both;
+}
+
+/* =========================
+   TRAVELOKA APP
+========================= */
+
+.traveloka-icon {
+  background: linear-gradient(145deg, #35a9f5, #0875d1);
+  color: white;
+  font-size: 32px;
+}
+
+.traveloka-app {
+  position: absolute;
+  inset: 0;
+  z-index: 75;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #f5f7fb;
+  color: #20232a;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.traveloka-app.visible {
+  display: flex;
+}
+
+.traveloka-header {
+  flex-shrink: 0;
+  padding: 52px 20px 22px;
+  color: white;
+  background: linear-gradient(135deg, #168be8, #0865c5);
+}
+
+.traveloka-header button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.traveloka-header h1 {
+  margin: 23px 0 3px;
+  font-size: 30px;
+  font-weight: 750;
+}
+
+.traveloka-header p {
+  margin: 0;
+  font-size: 13px;
+  opacity: .85;
+}
+
+.traveloka-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 15px 35px;
+}
+
+.traveloka-form {
+  padding: 17px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 3px 12px #0000000a;
+}
+
+.traveloka-form h2,
+.traveloka-section h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.traveloka-form input[type="text"],
+.traveloka-form input[type="date"] {
+  width: 100%;
+  height: 44px;
+  margin-bottom: 10px;
+  padding: 0 12px;
+  border: 1px solid #e1e5eb;
+  border-radius: 10px;
+  background: #fafbfc;
+  font: inherit;
+  font-size: 13px;
+  color: #222;
+}
+
+.traveloka-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 5px 0 14px;
+  font-size: 13px;
+  color: #555;
+}
+
+.traveloka-form button {
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-radius: 11px;
+  background: #087fe0;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.traveloka-section {
+  margin-top: 25px;
+}
+
+.traveloka-section > p {
+  margin: -7px 0 13px;
+  color: #858b96;
+  font-size: 12px;
+}
+
+.hotel-card {
+  margin-bottom: 11px;
+  padding: 15px;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 3px 12px #00000009;
+}
+
+.hotel-card h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.hotel-card p {
+  margin: 4px 0;
+  color: #777e89;
+  font-size: 12px;
+}
+
+.hotel-status {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #e7f3ff;
+  color: #087fe0;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.hotel-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.hotel-card-actions button {
+  flex: 1;
+  padding: 9px 5px;
+  border: 0;
+  border-radius: 8px;
+  background: #eaf4ff;
+  color: #087fe0;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.hotel-card-actions .hotel-delete {
+  background: #fff0f0;
+  color: #e54848;
+}
+
+.hotel-empty {
+  padding: 22px 12px;
+  border-radius: 13px;
+  background: white;
+  color: #999;
+  text-align: center;
+  font-size: 12px;
+}
+
+.traveloka-indicator {
+  flex-shrink: 0;
+  width: 108px;
+  height: 4px;
+  margin: 8px auto 9px;
+  border-radius: 10px;
+  background: #222;
+}
+
+/* =========================
+   SPOTIFY APP
+========================= */
+
+.spotify-icon {
+  background: #1ed760;
+}
+
+.spotify-app {
+  position: absolute;
+  inset: 0;
+  z-index: 76;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #121212;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.spotify-app.visible {
+  display: flex;
+}
+
+.spotify-header {
+  flex-shrink: 0;
+  padding: 48px 20px 15px;
+  background: #121212;
+}
+
+.spotify-header button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.spotify-profile {
+  margin-top: 20px;
+  font-size: 23px;
+  font-weight: 750;
+}
+
+.spotify-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px 20px 30px;
+}
+
+.spotify-playlist-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 230px;
+  aspect-ratio: 1;
+  margin: 5px auto 24px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #1ed760, #087d3c);
+  box-shadow: 0 8px 25px #00000055;
+}
+
+.spotify-playlist-cover span {
+  color: #111;
+  font-size: 100px;
+  font-weight: 800;
+}
+
+.spotify-playlist-label {
+  margin: 0 0 7px;
+  color: #1ed760;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.spotify-playlist-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.spotify-playlist-description {
+  margin: 8px 0 18px;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.spotify-playlist-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 17px;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.spotify-playlist-info button {
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 25px;
+  background: #1ed760;
+  color: #111;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.spotify-song {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.spotify-song-number {
+  width: 20px;
+  color: #999;
+  font-size: 13px;
+  text-align: center;
+}
+
+.spotify-song-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.spotify-song-title {
+  overflow: hidden;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spotify-song-artist {
+  margin-top: 4px;
+  color: #999;
+  font-size: 11px;
+}
+
+.spotify-song-play {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #242424;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.spotify-song-play.playing {
+  color: #1ed760;
+}
+
+.spotify-empty {
+  padding: 25px 10px;
+  color: #999;
+  font-size: 13px;
+  text-align: center;
+}
+
+.spotify-indicator {
+  flex-shrink: 0;
+  width: 108px;
+  height: 4px;
+  margin: 8px auto 9px;
+  border-radius: 10px;
+  background: white;
+}
+
+/* =========================
+   SPOTIFY PLAYER BOTTOM SHEET
+========================= */
+
+.spotify-app {
+  position: absolute;
+  overflow: hidden;
+}
+
+.spotify-player-sheet {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #252525, #101010 65%);
+  border-radius: inherit;
+  transform: translateY(100%);
+  transition: transform .38s cubic-bezier(.22, .8, .25, 1);
+  pointer-events: none;
+}
+
+.spotify-player-sheet.visible {
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.spotify-sheet-handle {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 5px;
+}
+
+.spotify-sheet-handle span {
+  width: 38px;
+  height: 4px;
+  border-radius: 10px;
+  background: #777;
+}
+
+.spotify-player-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  color: #aaa;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+}
+
+.spotify-player-top button {
+  width: 30px;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.spotify-player-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 15px 25px 35px;
+}
+
+/* VINYL */
+
+.vinyl-disc {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(72vw, 290px);
+  aspect-ratio: 1;
+  margin: 10px auto 35px;
+  border: 2px solid #333;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      circle,
+      #181818 0px,
+      #181818 3px,
+      #292929 4px,
+      #111 6px
+    );
+  box-shadow: 0 12px 35px #0009;
+}
+
+.vinyl-disc::before,
+.vinyl-disc::after {
+  position: absolute;
+  content: "";
+  border: 1px solid #444;
+  border-radius: 50%;
+}
+
+.vinyl-disc::before {
+  inset: 18%;
+}
+
+.vinyl-disc::after {
+  inset: 29%;
+}
+
+.vinyl-center {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28%;
+  aspect-ratio: 1;
+  border: 5px solid #171717;
+  border-radius: 50%;
+  background: #1ed760;
+  color: #111;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+/* VINYL BERPUTAR SAAT PLAY */
+
+.vinyl-disc.is-playing {
+  animation: vinylRotate 3s linear infinite;
+}
+
+@keyframes vinylRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* INFO LAGU */
+
+.spotify-player-info {
+  margin-bottom: 25px;
+}
+
+.spotify-player-info h2 {
+  overflow: hidden;
+  margin: 0;
+  color: white;
+  font-size: 21px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spotify-player-info p {
+  margin: 7px 0 0;
+  color: #aaa;
+  font-size: 14px;
+}
+
+/* PROGRESS */
+
+.spotify-progress {
+  width: 100%;
+}
+
+.spotify-progress-track {
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #555;
+}
+
+#spotifyProgressFill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: #1ed760;
+  transition: width .15s linear;
+}
+
+.spotify-progress-time {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: #aaa;
+  font-size: 10px;
+}
+
+/* CONTROLS */
+
+.spotify-player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 38px;
+  margin-top: 28px;
+}
+
+.spotify-player-controls button {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.spotify-player-controls .spotify-main-control {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: white;
+  color: #111;
+  font-size: 25px;
+}
+.spotify-playlist-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: inherit;
+}

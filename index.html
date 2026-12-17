@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhone Lock Screen</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <main class="phone" id="phone">
+    <div class="wallpaper"></div>
+
+    <div class="status-bar">
+      <span id="statusTime">4:00</span>
+      <div class="island"></div>
+      <span class="status-icons">▂ ▄ ▆ ▰</span>
+    </div>
+
+    <!-- TAMPILAN 1: LOCK SCREEN -->
+    <section id="lockScreen" class="lock-screen">
+      <div class="date" id="date">Saturday, October 17</div>
+      <div class="clock" id="clock">4:00</div>
+      <div class="language">◎ English</div>
+
+      <div class="notification lock-notification">
+        <div class="app-icon">☷</div>
+        <div class="notification-text">
+          <strong>Jeanne Days!</strong>
+          <p>April 18 · in 9 days</p>
+        </div>
+        <span class="now">now</span>
+      </div>
+
+      <div class="bottom-controls">
+        <button class="circle-button" id="flashlight">♜</button>
+        <button id="swipeButton" class="swipe-text">
+          Swipe up to open
+        </button>
+        <button class="circle-button" id="camera">▣</button>
+      </div>
+    </section>
+
+    <!-- TAMPILAN 2: PASSCODE -->
+    <section id="passcodeScreen" class="passcode-screen">
+      <h2>Enter Passcode</h2>
+
+      <div class="passcode-dots" id="dots">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="keypad">
+        <button class="key" data-number="1"><b>1</b></button>
+        <button class="key" data-number="2"><b>2</b><small>ABC</small></button>
+        <button class="key" data-number="3"><b>3</b><small>DEF</small></button>
+
+        <button class="key" data-number="4"><b>4</b><small>GHI</small></button>
+        <button class="key" data-number="5"><b>5</b><small>JKL</small></button>
+        <button class="key" data-number="6"><b>6</b><small>MNO</small></button>
+
+        <button class="key" data-number="7"><b>7</b><small>PQRS</small></button>
+        <button class="key" data-number="8"><b>8</b><small>TUV</small></button>
+        <button class="key" data-number="9"><b>9</b><small>WXYZ</small></button>
+
+        <span></span>
+        <button class="key zero" data-number="0"><b>0</b></button>
+        <span></span>
+      </div>
+
+      <p id="errorMessage" class="error-message"></p>
+
+      <div class="passcode-bottom">
+        <button id="emergency">Emergency</button>
+        <button id="cancel">Cancel</button>
+      </div>
+    </section>
+
+    <!-- POPUP NOTIFIKASI -->
+    <div id="popup" class="popup">
+      <div class="popup-icon">♡</div>
+      <div class="popup-text">
+        <strong id="popupTitle">Pesan baru</strong>
+        <p id="popupMessage">Pesan baru ✨</p>
+      </div>
+      <span class="now">now</span>
+    </div>
+
+    <!-- TAMPILAN 3: AFTER LOGIN -->
+    <section id="unlockedScreen" class="unlocked-screen">
+      <div class="home-widgets">
+        <div class="home-widget weather-widget">
+        <small><b>JAKARTA</b> ☀</small>
+        <strong><b>28°</b> ☀</strong>
+        <p>Cerah berawan</p>
+        </div>
+
+        <div class="home-widget calendar-widget">
+        <small id="calendarDay">SATURDAY</small>
+        <strong id="calendarDate"><b>18</b></strong>
+        <p>18♡ Jeanne Days! || <b>All day</b></p>
+      </div>
+      </div>
+
+<div class="app-grid">
+
+  <button class="app-item" data-app="FaceTime">
+    <span class="app-icon-box ios-icon facetime-icon">
+      <svg viewBox="0 0 64 64"><rect x="9" y="17" width="32" height="30" rx="7" fill="white"/><path d="M42 26 55 17Q58 16 58 21V43Q58 48 54 45L42 37Z" fill="white"/></svg>
+    </span>
+    <span>FaceTime</span>
+  </button>
+
+  <button class="app-item" data-app="Calendar">
+  <span class="app-icon-box ios-icon calendar-icon">
+    <span class="calendar-red" id="calendarDayShort">SAT</span>
+    <span class="calendar-number" id="calendarDateNumber">18</span>
+  </span>
+  <span>Calendar</span>
+</button>
+
+  <button class="app-item" data-app="Photos">
+    <span class="app-icon-box ios-icon photos-icon">
+      <svg viewBox="0 0 64 64">
+        <g transform="translate(32 32)">
+          {#each Array.from({length: 8}, (_, i) => i) as i}
+            <ellipse cx="0" cy="-13" rx="7" ry="13" fill={["#ff514b","#ff9f32","#f6d53e","#4bc66b","#31b8e8","#477cf5","#9b64e9","#ed62b4"][i]} transform={`rotate(${i*45})`} />
+          {/each}
+        </g>
+        <circle cx="32" cy="32" r="5" fill="#fff9"/>
+      </svg>
+    </span>
+    <span>Photos</span>
+  </button>
+
+  <button class="app-item" data-app="Mail">
+    <span class="app-icon-box ios-icon mail-icon">
+      <svg viewBox="0 0 64 64"><rect x="8" y="15" width="48" height="34" rx="6" fill="white"/><path d="M10 19 32 36 54 19" fill="none" stroke="#299cf3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 46 25 32M54 46 39 32" fill="none" stroke="#8bcfff" stroke-width="2"/></svg>
+    </span>
+    <span>Mail</span>
+  </button>
+
+  <button class="app-item" data-app="Clock">
+    <span class="app-icon-box ios-icon clock-icon">
+      <svg viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="27" fill="#fafafa"/>
+        <circle cx="32" cy="32" r="24" fill="none" stroke="#222" stroke-width="1.5"/>
+        {#each Array.from({length: 12}, (_, i) => i) as i}
+          <line x1="32" y1="9" x2="32" y2="13" stroke="#111" stroke-width="1.8" stroke-linecap="round" transform={`rotate(${i*30} 32 32)`}/>
+        {/each}
+        <path d="M32 32V16M32 32 20 38" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="32" r="2.5" fill="#ef9b42"/>
+      </svg>
+    </span>
+    <span>Clock</span>
+  </button>
+
+  <button class="app-item" data-app="Maps">
+    <span class="app-icon-box ios-icon maps-icon">
+      <svg viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill="#b8e6d0"/>
+        <path d="M-3 12 21 3 39 15 68 5V27L42 39 20 29-3 40Z" fill="#f6f1d5"/>
+        <path d="M-2 49 20 30 41 39 66 27V51L40 65H-2Z" fill="#f4d78b"/>
+        <path d="M5 0 18 21 12 37 28 64M44 -3 36 17 49 31 43 64" stroke="#fff" stroke-width="5" fill="none"/>
+        <path d="M20 0 29 17 26 31 39 45" stroke="#5da9ef" stroke-width="5" fill="none"/>
+        <circle cx="34" cy="29" r="11" fill="#2788ef" stroke="#fff" stroke-width="3"/>
+        <path d="M31 23 42 29 31 35 33 29Z" fill="white"/>
+      </svg>
+    </span>
+    <span>Maps</span>
+  </button>
+
+  <button class="app-item" data-app="Weather">
+    <span class="app-icon-box ios-icon weather-icon">
+      <svg viewBox="0 0 64 64">
+        <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#42baff"/><stop offset="1" stop-color="#1674e8"/></linearGradient></defs>
+        <rect width="64" height="64" rx="14" fill="url(#sky)"/>
+        <circle cx="42" cy="23" r="12" fill="#ffd84d"/>
+        <g stroke="#ffe36b" stroke-width="2.5" stroke-linecap="round"><path d="M42 6V9M42 37V40M25 23H28M56 23H59M30 11 32 14M52 32 55 35M54 11 52 14"/></g>
+        <path d="M14 43C5 42 7 29 18 29 22 16 39 21 40 31 53 30 57 44 45 47H17Z" fill="#fff"/>
+      </svg>
+    </span>
+    <span>Weather</span>
+  </button>
+
+  <button class="app-item" data-app="Spotify">
+  <span class="app-icon-box ios-icon spotify-icon">
+    <svg viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#1ED760"/>
+      <path d="M13 25C25 18 43 20 53 26"
+        fill="none" stroke="#111" stroke-width="5"
+        stroke-linecap="round"/>
+      <path d="M16 33C27 27 42 29 50 34"
+        fill="none" stroke="#111" stroke-width="4"
+        stroke-linecap="round"/>
+      <path d="M19 41C29 37 40 39 47 43"
+        fill="none" stroke="#111" stroke-width="3.5"
+        stroke-linecap="round"/>
+    </svg>
+  </span>
+  <span class="app-name">Spotify</span>
+</button>
+
+  <button class="app-item" data-app="Notes">
+    <span class="app-icon-box ios-icon notes-icon">
+      <svg viewBox="0 0 64 64"><rect x="8" y="5" width="48" height="54" rx="6" fill="#fffdf5"/><path d="M8 20H56" stroke="#f6c84b" stroke-width="12"/><path d="M14 31H50M14 40H50M14 49H43" stroke="#d8d8d8" stroke-width="2"/></svg>
+    </span>
+    <span>Notes</span>
+  </button>
+
+  <button class="app-item" data-app="Reminders">
+    <span class="app-icon-box ios-icon reminders-icon">
+      <svg viewBox="0 0 64 64"><rect x="8" y="7" width="48" height="50" rx="7" fill="white"/><circle cx="19" cy="21" r="5" fill="none" stroke="#168cff" stroke-width="2.5"/><circle cx="19" cy="33" r="5" fill="none" stroke="#ff4f56" stroke-width="2.5"/><circle cx="19" cy="45" r="5" fill="none" stroke="#ffb82e" stroke-width="2.5"/><path d="M29 21H49M29 33H49M29 45H49" stroke="#d6d7db" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </span>
+    <span>Reminders</span>
+  </button>
+
+  <button class="app-item" data-app="Books">
+    <span class="app-icon-box ios-icon books-icon">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="url(#bookBg)"/><path d="M12 17Q23 12 32 20V49Q22 42 12 46ZM52 17Q41 12 32 20V49Q42 42 52 46Z" fill="white"/><path d="M32 20V49" stroke="#ffddb0" stroke-width="2"/><defs><linearGradient id="bookBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffbd3e"/><stop offset="1" stop-color="#f07813"/></linearGradient></defs></svg>
+    </span>
+    <span>Books</span>
+  </button>
+
+  <button class="app-item" data-app="App Store">
+    <span class="app-icon-box ios-icon appstore-icon">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="url(#storeBg)"/><g stroke="white" stroke-width="5" stroke-linecap="round"><path d="M21 15 43 51M43 15 21 51M15 39H49"/></g><defs><linearGradient id="storeBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4bc9ff"/><stop offset="1" stop-color="#0865e8"/></linearGradient></defs></svg>
+    </span>
+    <span>App Store</span>
+  </button>
+
+  <button class="app-item" data-app="TV">
+    <span class="app-icon-box ios-icon tv-icon">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#17171a"/><path d="M15 20H49V44H15Z" fill="#f8f8f8"/><path d="M26 20 20 12M38 20 44 12" stroke="#bfc3cc" stroke-width="3" stroke-linecap="round"/><text x="32" y="36" fill="#202027" font-size="12" text-anchor="middle" font-weight="700">tv</text></svg>
+    </span>
+    <span>TV</span>
+  </button>
+
+  <button class="app-item" data-app="Traveloka">
+    <span class="app-icon-box ios-icon traveloka-icon">
+      <span>✈</span>
+    </span>
+    <span>Traveloka</span>
+  </button>
+
+  <button class="app-item" data-app="Settings">
+    <span class="app-icon-box ios-icon settings-icon">
+      <svg viewBox="0 0 64 64"><defs><linearGradient id="gearBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0f1f4"/><stop offset="1" stop-color="#a7abb4"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#gearBg)"/><path d="M29 8H35L37 14 42 16 47 13 51 18 48 23 50 28 56 31V37L50 39 48 44 51 49 47 53 42 50 37 52 35 58H29L27 52 22 50 17 53 13 49 16 44 14 39 8 37V31L14 28 16 23 13 18 17 13 22 16 27 14Z" fill="#777c86" stroke="#f7f7f8" stroke-width="1.5"/><circle cx="32" cy="34" r="14" fill="#d9dce1" stroke="#676b74" stroke-width="3"/><circle cx="32" cy="34" r="7" fill="#7e838d"/></svg>
+    </span>
+    <span>Settings</span>
+  </button>
+
+  <button class="app-item" id="lockAgain" aria-label="Lock Screen">
+  <span class="app-icon-box ios-icon lock-icon">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="lockGradient" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#65d6ff"/>
+          <stop offset="100%" stop-color="#1764df"/>
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="14" fill="url(#lockGradient)"/>
+      <path d="M21 28V22a11 11 0 0 1 22 0v6"
+        fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
+      <rect x="15" y="27" width="34" height="27" rx="7" fill="white"/>
+      <circle cx="32" cy="38" r="3.5" fill="#2778dc"/>
+      <path d="M32 41v5" stroke="#2778dc" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </span>
+  <span>Lock Screen</span>
+</button>
+
+<!-- Calendar App Page -->
+<section id="calendarApp" class="calendar-app">
+  <div class="calendar-app-header">
+    <button id="calendarBack" class="calendar-back">‹ Home</button>
+
+    <button id="calendarToday" class="calendar-today">Today</button>
+  </div>
+  <h2>Calendar</h2>
+  <div class="calendar-month-header">
+    <button id="calendarPrevMonth" aria-label="Previous month">‹</button>
+    <h3 id="calendarMonthTitle">October 2026</h3>
+    <button id="calendarNextMonth" aria-label="Next month">›</button>
+  </div>
+
+  <div class="calendar-month-grid" id="calendarMonthGrid"></div>
+
+  <div class="calendar-events">
+    <h3 id="calendarSelectedTitle">Events</h3>
+    <p id="calendarEventMessage">No events scheduled</p>
+  </div>
+
+  <div class="calendar-app-indicator"></div>
+</section>
+
+<!-- Apple Books App -->
+<section id="booksApp" class="books-app">
+  <header class="books-header">
+    <div class="books-topbar">
+      <button id="booksBack" class="books-back">‹ Home</button>
+      <button id="booksEdit" class="books-edit">Edit</button>
+    </div>
+
+    <h1 id="booksPageTitle">Reading Now</h1>
+
+    <div class="books-search">
+      <span>⌕</span>
+      <input id="booksSearchInput" type="search"
+        placeholder="Search your library">
+    </div>
+  </header>
+
+  <div class="books-content">
+    <section class="books-reading-section">
+      <h2>Continue Reading</h2>
+
+      <div class="books-reading-card">
+        <div class="book-cover cover-midnight">
+          <span class="cover-small">A NOVEL</span>
+          <strong>THE<br>STARRY<br>NIGHT</strong>
+          <span class="cover-author">B. BIRU</span>
+        </div>
+
+        <div class="books-reading-info">
+          <h3>The Starry Night</h3>
+          <p>Copyright 2026 by Biru</p>
+          <div class="books-progress">
+            <span></span>
+          </div>
+          <small>42% completed</small>
+          <button class="books-read-button"
+            data-book="The Starry Night">Read</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="books-library-section">
+      <div class="books-section-heading">
+        <h2>Books</h2>
+        <button data-books-category="Books">See All ›</button>
+      </div>
+
+      <div class="books-shelf" id="booksShelf">
+        <button class="library-book" data-book="The Starry Night">
+          <div class="book-cover cover-midnight">
+            <span class="cover-small">A NOVEL</span>
+            <strong>THE<br>STARRY<br>NIGHT</strong>
+            <span class="cover-author">B. BIRU</span>
+          </div>
+          <span class="library-book-title">Biru</span>
+        </button>
+
+        <button class="library-book" data-book="My Beloved">
+          <div class="book-cover cover-rose">
+            <span class="cover-small">RUTH STEFANOVA</span>
+            <strong>MY<br>BELOVED</strong>
+            <span class="cover-decoration">✿</span>
+          </div>
+          <span class="library-book-title">Biru</span>
+        </button>
+
+        <button class="library-book" data-book="Surat Permohonan Maaf">
+          <div class="book-cover cover-green">
+            <span class="cover-small">500 Words</span>
+            <strong>THE<br>SECRET<br>ESAY</strong>
+            <span class="cover-decoration">❀</span>
+          </div>
+          <span class="library-book-title">Ruth</span>
+        </button>
+
+        <button class="library-book" data-book="Ocean of Dreams">
+          <div class="book-cover cover-ocean">
+            <span class="cover-small">POETRY</span>
+            <strong>OCEAN<br>OF DREAMS</strong>
+            <span class="cover-decoration">〰</span>
+          </div>
+          <span class="library-book-title">Biru</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="books-library-section">
+      <div class="books-section-heading">
+        <h2>Want to Read</h2>
+        <button data-books-category="Want to Read">See All ›</button>
+      </div>
+      <p class="books-muted">Books you save for later will appear here.</p>
+    </section>
+  </div>
+
+  <nav class="books-tabbar">
+    <button class="books-tab active" data-books-tab="Reading Now">
+      <span>▣</span>
+      <small>Reading Now</small>
+    </button>
+    <button class="books-tab" data-books-tab="Library">
+      <span>▤</span>
+      <small>Library</small>
+    </button>
+    <button class="books-tab" data-books-tab="Book Store">
+      <span>♧</span>
+      <small>Book Store</small>
+    </button>
+    <button class="books-tab" data-books-tab="Search">
+      <span>⌕</span>
+      <small>Search</small>
+    </button>
+  </nav>
+
+<div id="booksReader" class="books-reader">
+  <div class="reader-toolbar">
+    <button id="booksReaderClose" aria-label="Close reader">‹ Library</button>
+    <button id="readerContentsButton" aria-label="Book information">Aa</button>
+  </div>
+
+  <div class="reader-book-info">
+    <span id="readerBookType">NOVEL</span>
+    <h2 id="booksReaderTitle">The Starry Night</h2>
+  </div>
+
+  <div class="reader-stage">
+    <div class="reader-paper" id="readerPaper">
+      <span id="readerPageCounter">Page 1 of 1</span>
+      <div class="reader-page-content" id="readerPageContent">
+        <h3>Chapter One</h3>
+        <p>Every story begins with a quiet moment...</p>
+      </div>
+      <div class="reader-page-number" id="readerPageNumber">1</div>
+    </div>
+    <div class="reader-paper reader-flip-paper" id="readerFlipPaper">
+      <div class="reader-page-content" id="readerFlipContent"></div>
+      <div class="reader-page-number" id="readerFlipNumber">2</div>
+    </div>
+  </div>
+
+  <div class="reader-controls">
+    <button id="readerPrevPage" disabled>‹ Previous</button>
+    <div class="reader-progress">
+      <div id="readerProgressFill"></div>
+    </div>
+    <button id="readerNextPage">Next ›</button>
+  </div>
+
+  <p class="reader-hint">Tap Next to turn the page</p>
+  <div class="reader-home-indicator"></div>
+</div>
+
+  <div class="books-home-indicator"></div>
+</section>
+
+<!-- Photos App Page -->
+<section id="photosApp" class="photos-app">
+
+  <header class="photos-header">
+    <div class="photos-topbar">
+      <button id="photosBack" class="photos-back">‹ Home</button>
+      <button id="photosSelect" class="photos-select">Select</button>
+    </div>
+
+    <h1>Library</h1>
+    <p id="photosCount">Your favorite moments</p>
+
+    <div class="photos-tabs">
+      <button class="photos-tab" data-view="Years">Years</button>
+      <button class="photos-tab" data-view="Months">Months</button>
+      <button class="photos-tab active" data-view="All">All</button>
+    </div>
+  </header>
+
+  <div id="photosGrid" class="photos-grid" aria-label="50 photos in Library"></div>
+
+  <div class="photos-bottom-nav">
+    <button class="photos-nav-item active" data-photos-nav="Library">
+      <span>▦</span>
+      <small>Library</small>
+    </button>
+    <button class="photos-nav-item" data-photos-nav="Collections">
+      <span>▧</span>
+      <small>Collections</small>
+    </button>
+    <button class="photos-nav-item" data-photos-nav="Albums">
+      <span>▤</span>
+      <small>Albums</small>
+    </button>
+    <button class="photos-nav-item" data-photos-nav="Search">
+      <span>⌕</span>
+      <small>Search</small>
+    </button>
+  </div>
+
+  <div id="photoViewer" class="photo-viewer">
+    <button id="photoViewerClose" class="photo-viewer-close">×</button>
+    <div id="photoViewerContent" class="photo-viewer-content"></div>
+    <p id="photoViewerCaption">Photo</p>
+  </div>
+
+  <div class="photos-home-indicator"></div>
+</section>
+
+ <!-- Apple Maps App -->
+<section id="mapsApp" class="maps-app">
+  <header class="maps-header">
+    <div class="maps-topbar">
+      <button id="mapsBack" class="maps-back">‹ Home</button>
+      <span></span>
+      <button class="maps-profile">●</button>
+    </div>
+
+    <div class="maps-search-box">
+      <span>⌕</span>
+      <input id="mapsSearch" type="search"
+        placeholder="Search Maps">
+      <button id="mapsClear">×</button>
+    </div>
+
+    <div class="maps-city-switch">
+      <button class="maps-city" data-city="bandung">
+        Bandung
+      </button>
+      <button class="maps-city" data-city="jakarta">
+        Jakarta
+      </button>
+    </div>
+  </header>
+
+  <div id="appleMap" class="apple-map"></div>
+
+  <div class="maps-floating-controls">
+    <button id="mapsLocate" title="Lokasi saya">◎</button>
+    <button id="mapsZoomIn">＋</button>
+    <button id="mapsZoomOut">−</button>
+  </div>
+
+<div class="maps-place-card" id="mapsPlaceCard">
+  <div class="maps-card-handle" id="mapsCardHandle">
+    <span></span>
+  </div>
+
+  
+<div class="maps-panel-content" id="mapsPanelContent">
+
+  <!-- EXPLORE -->
+  <div id="mapsExploreView">
+    <p class="maps-card-label">EXPLORE NEARBY</p>
+    <h3 id="mapsCityTitle">Bandung, Jawa Barat</h3>
+    <p id="mapsCityDescription">
+      Jelajahi tempat menarik di Bandung.
+    </p>
+    <div id="mapsPlaces" class="maps-places"></div>
+  </div>
+
+  <!-- DETAIL TEMPAT -->
+  <div id="mapsDetailView" style="display:none;">
+    <button id="mapsDetailBack" class="maps-detail-back">‹ Back </button>
+
+    <div class="maps-detail-hero">
+    <img id="mapsDetailPhoto" src="" alt="Foto tempat">
+</div>
+
+    <div class="maps-detail-body">
+      <h2 id="mapsDetailName">Nama tempat</h2>
+      <p id="mapsDetailInfo">Kategori tempat</p>
+
+      <div class="maps-detail-rating">
+        <strong id="mapsDetailRating">—</strong>
+        <span id="mapsDetailReviews">Belum ada ulasan</span>
+      </div>
+
+      <div class="maps-detail-actions">
+        <button id="mapsDirections">Rute</button>
+        <button id="mapsCall">Telepon</button>
+        <button id="mapsWebsite">Website</button>
+      </div>
+
+      <div class="maps-detail-info">
+        <p id="mapsDetailAddress">Alamat belum tersedia</p>
+        <p id="mapsDetailHours">Jam operasional belum tersedia</p>
+        <p id="mapsDetailPhone">Nomor telepon belum tersedia</p>
+        <p id="mapsDetailDescription"></p>
+      </div>
+
+      <h3>Foto</h3>
+      <div class="maps-detail-gallery" id="mapsDetailGallery"></div>
+
+      <h3>Ulasan pengunjung</h3>
+      <div id="mapsDetailReviewList"></div>
+    </div>
+  </div>
+
+</div>
+
+
+<div class="maps-home-indicator"></div>
+</section>
+
+<!-- APPLE MAIL APP -->
+<section id="mailApp" class="mail-app">
+
+  <!-- INBOX PAGE -->
+  <div id="mailInboxPage" class="mail-page">
+
+    <header class="mail-header">
+      <div class="mail-topbar">
+        <button id="mailInboxLabel" class="mail-back-home">‹ Home</button>
+        <button id="mailCompose" class="mail-compose-btn">✎</button>
+      </div>
+
+      <h1 id="mailFolderTitle">Inbox</h1>
+
+      <div class="mail-search">
+        <span>⌕</span>
+        <input id="mailSearch" type="search"
+          placeholder="Search">
+        <button id="mailSearchClear">×</button>
+      </div>
+
+      <div class="mail-filter">
+        <button class="mail-filter-btn active"
+          data-filter="all">All Mail</button>
+        <button class="mail-filter-btn"
+          data-filter="unread">Unread</button>
+      </div>
+    </header>
+
+    <div class="mail-message-container">
+      <div id="mailMessageList"></div>
+      <p id="mailEmpty" class="mail-empty">
+        No Messages
+      </p>
+    </div>
+
+    <nav class="mail-tabbar">
+      <button class="mail-tab active" data-folder="Inbox">
+        <span>▤</span>
+        <small>Inbox</small>
+      </button>
+      <button class="mail-tab" data-folder="VIP">
+        <span>★</span>
+        <small>VIP</small>
+      </button>
+      <button class="mail-tab" data-folder="Sent">
+        <span>↗</span>
+        <small>Sent</small>
+      </button>
+      <button class="mail-tab" data-folder="Drafts">
+        <span>▧</span>
+        <small>Drafts</small>
+    </button>
+      <button class="mail-tab" data-folder="More">
+        <span>•••</span>
+        <small>More</small>
+      </button>
+    </nav>
+  </div>
+
+  <!-- EMAIL DETAIL PAGE -->
+  <div id="mailDetailPage" class="mail-page mail-detail-page">
+
+    <header class="mail-detail-header">
+      <button id="mailDetailBack">‹ Inbox</button>
+      <div>
+        <button id="mailDetailTrash">♧</button>
+        <button id="mailDetailMore">•••</button>
+      </div>
+    </header>
+
+    <div class="mail-detail-content">
+      <p class="mail-detail-category">MESSAGE</p>
+      <h2 id="mailDetailSubject">Subject</h2>
+
+      <div class="mail-sender">
+        <div id="mailSenderAvatar" class="mail-avatar">A</div>
+        <div class="mail-sender-info">
+          <strong id="mailSenderName">Sender</strong>
+          <span id="mailSenderAddress">email@example.com</span>
+          <small id="mailSenderDate">Today</small>
+        </div>
+        <button id="mailStarToggle">☆</button>
+      </div>
+
+      <div class="mail-recipient">
+        To: <span id="mailDetailRecipient">Me</span>
+      </div>
+
+      <div id="mailDetailBody" class="mail-body"></div>
+    </div>
+
+    <div class="mail-reply-bar">
+      <button id="mailReply">↶ Reply</button>
+      <button id="mailForward">↗ Forward</button>
+    </div>
+  </div>
+
+  <!-- COMPOSE PAGE -->
+  <div id="mailComposePage" class="mail-page mail-compose-page">
+
+    <header class="mail-compose-header">
+      <button id="mailComposeCancel">Cancel</button>
+      <strong>New Message</strong>
+      <button id="mailSend">Send</button>
+    </header>
+
+    <div class="mail-compose-fields">
+      <div class="mail-field">
+        <label>To:</label>
+        <input id="mailTo" placeholder="Email address">
+      </div>
+
+      <div class="mail-field">
+        <label>Cc/Bcc:</label>
+        <input id="mailCc" placeholder="Optional">
+      </div>
+
+      <div class="mail-field">
+        <label>Subject:</label>
+        <input id="mailSubject" placeholder="Subject">
+      </div>
+    </div>
+
+    <textarea id="mailComposeBody"
+      class="mail-compose-body"
+      placeholder="Write your message..."></textarea>
+
+    <div class="mail-compose-toolbar">
+      <button id="mailSaveDraft">▧ Save Draft</button>
+      <span>✎</span>
+    </div>
+  </div>
+
+  <!-- MORE FOLDERS -->
+  <div id="mailMorePage" class="mail-page mail-more-page">
+
+    <header class="mail-header">
+      <button id="mailMoreBack">‹ Mail</button>
+      <h1>Mailboxes</h1>
+    </header>
+
+    <div class="mail-folder-list">
+      <button data-folder="Inbox">📥 <span>Inbox</span></button>
+      <button data-folder="VIP">⭐ <span>VIP</span></button>
+      <button data-folder="Sent">📤 <span>Sent</span></button>
+      <button data-folder="Drafts">📝 <span>Drafts</span></button>
+      <button data-folder="Junk">⚠️ <span>Junk</span></button>
+      <button data-folder="Trash">🗑 <span>Trash</span></button>
+    </div>
+  </div>
+
+  <div class="mail-home-indicator"></div>
+</section>
+
+<!-- Apple Notes App -->
+<section id="notesApp" class="notes-app">
+
+  <!-- Notes List Page -->
+  <div id="notesListPage" class="notes-page active">
+    <header class="notes-header">
+      <div class="notes-topbar">
+        <button id="notesHome" class="notes-home">‹ Home</button>
+        <button id="notesNew" class="notes-new">□</button>
+      </div>
+
+      <h1>Notes</h1>
+      <p id="notesCount">0 Notes</p>
+
+      <div class="notes-search">
+        <span>⌕</span>
+        <input id="notesSearch" type="text" placeholder="Search">
+      </div>
+    </header>
+
+    <div id="notesList" class="notes-list"></div>
+
+    <footer class="notes-footer">
+      <span id="notesFooterCount">0 Notes</span>
+      <button id="notesCreate">New Note</button>
+    </footer>
+  </div>
+
+  <!-- Note Editor Page -->
+  <div id="notesEditorPage" class="notes-page">
+    <header class="notes-editor-header">
+      <button id="notesBack">‹ Notes</button>
+      <div>
+         <button id="notesDelete" class="notes-delete" title="Delete Note">🗑</button>
+        <button id="notesShare">↑</button>
+        <button id="notesMore">•••</button>
+      </div>
+    </header>
+
+    <div class="notes-editor-info">
+      <span id="notesDate">Today</span>
+    </div>
+
+    <input
+      id="notesTitle"
+      class="notes-title"
+      type="text"
+      placeholder="Title"
+    >
+
+    <textarea
+      id="notesContent"
+      class="notes-content"
+      placeholder="Start writing..."
+    ></textarea>
+
+    <div class="notes-editor-footer">
+      <span id="notesSaveStatus">Saved</span>
+      <span>✎</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- Apple Clock App -->
+<section id="clockApp" class="clock-app">
+
+  <header class="clock-header">
+    <button id="clockHome">‹ Home</button>
+    <h1 id="clockPageTitle">World Clock</h1>
+  </header>
+
+  <!-- World Clock -->
+  <div id="clockWorldPage" class="clock-page active">
+    <div id="worldClockList"></div>
+  </div>
+
+  <!-- Alarm -->
+  <div id="clockAlarmPage" class="clock-page">
+    <div class="clock-alarm-top">
+      <span>Alarms</span>
+      <button id="addAlarm">+</button>
+    </div>
+    <div id="alarmList"></div>
+  </div>
+
+  <!-- Stopwatch -->
+  <div id="clockStopwatchPage" class="clock-page">
+    <div class="stopwatch-display" id="stopwatchDisplay">00:00.00</div>
+    <div class="stopwatch-controls">
+      <button id="stopwatchReset">Reset</button>
+      <button id="stopwatchStart">Start</button>
+    </div>
+    <div id="stopwatchLaps"></div>
+  </div>
+
+  <!-- Timer -->
+  <div id="clockTimerPage" class="clock-page">
+    <div class="timer-display" id="timerDisplay">00:05:00</div>
+
+    <div class="timer-inputs">
+      <label>
+        <span>Hours</span>
+        <input id="timerHours" type="number" min="0" max="99" value="0">
+      </label>
+      <label>
+        <span>Minutes</span>
+        <input id="timerMinutes" type="number" min="0" max="59" value="5">
+      </label>
+      <label>
+        <span>Seconds</span>
+        <input id="timerSeconds" type="number" min="0" max="59" value="0">
+      </label>
+    </div>
+
+    <button id="timerStart">Start</button>
+    <button id="timerCancel">Cancel</button>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="clock-tabbar">
+    <button data-clock-tab="World">◷<span>World Clock</span></button>
+    <button data-clock-tab="Alarm">◉<span>Alarm</span></button>
+    <button data-clock-tab="Stopwatch">⏱<span>Stopwatch</span></button>
+    <button data-clock-tab="Timer">◴<span>Timer</span></button>
+  </nav>
+
+</section>
+
+<!-- Apple Weather App -->
+<section id="weatherApp" class="weather-app">
+
+  <header class="weather-header">
+    <button id="weatherHome">‹ Home</button>
+    <button id="weatherLocationButton">☷</button>
+  </header>
+
+  <main class="weather-scroll">
+
+    <!-- Current Weather -->
+    <section class="weather-current">
+      <h1 id="weatherCity">Jakarta</h1>
+      <p id="weatherCondition">Loading weather...</p>
+      <div class="weather-temperature" id="weatherTemperature">--°</div>
+      <p id="weatherHighLow">H: --°  L: --°</p>
+      <p id="weatherFeelsLike">Feels like --°</p>
+    </section>
+
+    <!-- Hourly Forecast -->
+    <section class="weather-card">
+      <h3>HOURLY FORECAST</h3>
+      <div id="weatherHourly" class="weather-hourly">
+        <p>Loading forecast...</p>
+      </div>
+    </section>
+
+    <!-- 10 Day Forecast -->
+    <section class="weather-card">
+      <h3>10-DAY FORECAST</h3>
+      <div id="weatherDaily"></div>
+    </section>
+
+    <!-- Weather Details -->
+    <section class="weather-details">
+      <div class="weather-detail-card">
+        <span>UV INDEX</span>
+        <strong id="weatherUV">--</strong>
+        <small id="weatherUVLabel">Loading</small>
+      </div>
+
+      <div class="weather-detail-card">
+        <span>SUNRISE</span>
+        <strong id="weatherSunrise">--:--</strong>
+        <small>Sunrise</small>
+      </div>
+
+      <div class="weather-detail-card">
+        <span>SUNSET</span>
+        <strong id="weatherSunset">--:--</strong>
+        <small>Sunset</small>
+      </div>
+
+      <div class="weather-detail-card">
+        <span>WIND</span>
+        <strong id="weatherWind">-- km/h</strong>
+        <small>Wind speed</small>
+      </div>
+
+      <div class="weather-detail-card">
+        <span>HUMIDITY</span>
+        <strong id="weatherHumidity">--%</strong>
+        <small>Humidity</small>
+      </div>
+
+      <div class="weather-detail-card">
+        <span>FEELS LIKE</span>
+        <strong id="weatherFeelsDetail">--°</strong>
+        <small>Apparent temperature</small>
+      </div>
+    </section>
+
+    <p id="weatherUpdated" class="weather-updated">
+      Weather data
+    </p>
+
+  </main>
+
+  <!-- Location List -->
+  <div id="weatherCityPanel" class="weather-city-panel">
+    <div class="weather-city-panel-header">
+      <h2>Weather Locations</h2>
+      <button id="weatherCloseCities">Done</button>
+    </div>
+
+    <div class="weather-city-search">
+      <input id="weatherCitySearch" placeholder="Search for a city">
+      <button id="weatherSearchButton">Search</button>
+    </div>
+
+    <div id="weatherCityList"></div>
+  </div>
+
+</section>
+
+<!-- Apple Reminders App -->
+<section id="remindersApp" class="reminders-app">
+
+  <!-- Main Page -->
+  <div id="remindersMainPage" class="reminders-page active">
+
+    <header class="reminders-header">
+      <div class="reminders-topbar">
+        <button id="remindersHome">‹ Home</button>
+        <button id="remindersAddList">Edit</button>
+      </div>
+
+      <h1>Reminders</h1>
+      <p id="remindersDate"></p>
+    </header>
+
+    <!-- Smart Lists -->
+    <div class="reminders-smart-grid">
+      <button class="reminders-smart-card" data-list="Today">
+        <span class="smart-icon today-icon">▣</span>
+        <strong id="remindersTodayCount">0</strong>
+        <small>Today</small>
+      </button>
+
+      <button class="reminders-smart-card" data-list="Scheduled">
+        <span class="smart-icon scheduled-icon">▦</span>
+        <strong id="remindersScheduledCount">0</strong>
+        <small>Scheduled</small>
+      </button>
+
+      <button class="reminders-smart-card" data-list="All">
+        <span class="smart-icon all-icon">☰</span>
+        <strong id="remindersAllCount">0</strong>
+        <small>All</small>
+      </button>
+
+      <button class="reminders-smart-card" data-list="Completed">
+        <span class="smart-icon completed-icon">✓</span>
+        <strong id="remindersCompletedCount">0</strong>
+        <small>Completed</small>
+      </button>
+    </div>
+
+    <div class="reminders-section-heading">
+      <h2>My Lists</h2>
+      <button id="remindersNew">+</button>
+    </div>
+
+    <div id="remindersLists"></div>
+
+    <footer class="reminders-footer">
+      <span id="remindersFooterCount">0 Reminders</span>
+      <button id="remindersQuickAdd">New Reminder</button>
+    </footer>
+
+  </div>
+
+  <!-- Reminder List Detail -->
+  <div id="remindersListPage" class="reminders-page">
+
+    <header class="reminders-list-header">
+      <button id="remindersBack">‹ Lists</button>
+      <button id="remindersListOptions">•••</button>
+    </header>
+
+    <h1 id="remindersListTitle">Today</h1>
+    <p id="remindersListSubtitle">Your reminders</p>
+
+    <div id="remindersItems"></div>
+
+    <button id="remindersAddItem" class="reminders-add-item">
+      + New Reminder
+    </button>
+
+  </div>
+
+  <!-- Create / Edit Reminder -->
+  <div id="remindersEditorPage" class="reminders-page">
+
+    <header class="reminders-editor-header">
+      <button id="remindersCancel">Cancel</button>
+      <strong id="remindersEditorHeading">New Reminder</strong>
+      <button id="remindersSave">Done</button>
+    </header>
+
+    <div class="reminders-editor-form">
+
+      <input
+        id="reminderTitle"
+        type="text"
+        placeholder="Title"
+        class="reminder-title-input"
+      >
+
+      <textarea
+        id="reminderNotes"
+        placeholder="Notes"
+        class="reminder-notes-input"
+      ></textarea>
+
+      <div class="reminder-option">
+        <label for="reminderDate">Date</label>
+        <input id="reminderDate" type="date">
+      </div>
+
+      <div class="reminder-option">
+        <label for="reminderTime">Time</label>
+        <input id="reminderTime" type="time">
+      </div>
+
+      <div class="reminder-option">
+        <label for="reminderListSelect">List</label>
+        <select id="reminderListSelect">
+          <option value="Reminders">Reminders</option>
+          <option value="Personal">Personal</option>
+          <option value="Work">Work</option>
+          <option value="Shopping">Shopping</option>
+        </select>
+      </div>
+
+      <button id="reminderDelete" class="reminder-delete">
+        Delete Reminder
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- TRAVELOKA APP -->
+<section id="travelokaApp" class="traveloka-app">
+
+  <header class="traveloka-header">
+    <button id="travelokaBack">‹ Home</button>
+    <h1>Traveloka</h1>
+    <p>My Hotel Collection</p>
+  </header>
+
+  <div class="traveloka-content">
+
+    <!-- FORM TAMBAH HOTEL -->
+    <div class="traveloka-form">
+      <h2>Tambah Hotel</h2>
+
+      <input
+        type="text"
+        id="hotelName"
+        placeholder="Nama hotel"
+      >
+
+      <input
+        type="text"
+        id="hotelLocation"
+        placeholder="Kota / lokasi hotel"
+      >
+
+      <input
+        type="date"
+        id="hotelVisitDate"
+      >
+
+      <label class="traveloka-checkbox">
+        <input type="checkbox" id="hotelVisited">
+        Sudah pernah dikunjungi
+      </label>
+
+      <button id="addHotelButton">
+        + Tambahkan Hotel
+      </button>
+    </div>
+
+    <!-- DAFTAR HOTEL -->
+    <div class="traveloka-section">
+      <h2>Daftar Hotel</h2>
+      <p>Hotel yang ingin dikunjungi</p>
+      <div id="hotelList"></div>
+    </div>
+
+    <!-- HOTEL PERNAH DIKUNJUNGI -->
+    <div class="traveloka-section">
+      <h2>Hotel yang Pernah Dikunjungi</h2>
+      <p>Koleksi perjalananmu</p>
+      <div id="visitedHotelList"></div>
+    </div>
+
+  </div>
+
+  <div class="traveloka-indicator"></div>
+
+</section>
+
+<!-- SPOTIFY APP -->
+<section id="spotifyApp" class="spotify-app">
+
+  <header class="spotify-header">
+    <button id="spotifyBack">‹ Home</button>
+    <div class="spotify-profile">Your Library</div>
+  </header>
+
+  <div class="spotify-content">
+
+    <div class="spotify-playlist-cover">
+      <img src="spotify-cover.jpg" alt="Playlist Cover">
+    </div>
+
+    <p class="spotify-playlist-label">PLAYLIST</p>
+    <h1 class="spotify-playlist-title">My Favorite Songs</h1>
+    <p class="spotify-playlist-description">
+      Kumpulan lagu favoritku.
+    </p>
+
+    <div class="spotify-playlist-info">
+      <span id="spotifySongCount">0 songs</span>
+      <button id="spotifyPlayAll">▶ Putar Playlist</button>
+    </div>
+
+    <div id="spotifySongList" class="spotify-song-list"></div>
+
+    <audio id="spotifyAudio"></audio>
+
+    <!-- SPOTIFY NOW PLAYING SHEET -->
+<div id="spotifyPlayerSheet" class="spotify-player-sheet">
+
+  <div class="spotify-sheet-handle">
+    <span></span>
+  </div>
+
+  <div class="spotify-player-top">
+    <button id="spotifyMinimize">⌄</button>
+    <span>NOW PLAYING</span>
+    <span></span>
+  </div>
+
+  <div class="spotify-player-main">
+
+    <div id="spotifyVinyl" class="vinyl-disc">
+      <div class="vinyl-center">
+        <span>♫</span>
+      </div>
+    </div>
+
+    <div class="spotify-player-info">
+      <h2 id="spotifyNowTitle">Judul Lagu</h2>
+      <p id="spotifyNowArtist">Nama Penyanyi</p>
+    </div>
+
+    <div class="spotify-progress">
+      <div class="spotify-progress-track">
+        <div id="spotifyProgressFill"></div>
+      </div>
+
+      <div class="spotify-progress-time">
+        <span id="spotifyCurrentTime">0:00</span>
+        <span id="spotifyDuration">0:00</span>
+      </div>
+    </div>
+
+    <div class="spotify-player-controls">
+      <button id="spotifyPrevious">|◀</button>
+      <button id="spotifyPause" class="spotify-main-control">Ⅱ</button>
+      <button id="spotifyNext">▶|</button>
+    </div>
+
+  </div>
+</div>
+
+  </div>
+
+  <div class="spotify-indicator"></div>
+
+</section>
+
+<!-- Apple TV App -->
+<section id="tvApp" class="tv-app">
+
+  <!-- MAIN PAGE -->
+  <div id="tvMainPage" class="tv-page">
+
+    <header class="tv-header">
+    </header>
+
+    <nav class="tv-tabs">
+      <button id="tvHome" class="tv-home">‹ Home</button>
+      <button class="tv-tab active" data-tv-tab="all">Watch Now</button>
+    </nav>
+
+    <div class="tv-content">
+
+      <!-- HERO -->
+      <div class="tv-hero">
+        <div class="tv-hero-image"></div>
+        <div class="tv-hero-info">
+          <span class="tv-original-label"> ORIGINAL</span>
+          <h1>Discover Your<br>Next Favorite.</h1>
+          <p>Stories worth watching.</p>
+          <button class="tv-hero-button" data-tv-program="featured">
+            Watch Now
+          </button>
+        </div>
+      </div>
+
+      <!-- CONTINUE WATCHING -->
+      <section class="tv-section">
+        <h2>Continue Watching</h2>
+        <div class="tv-horizontal-row" id="tvContinueRow"></div>
+      </section>
+
+      <!-- MOVIES -->
+      <section class="tv-section">
+        <h2>Popular Movies</h2>
+        <div class="tv-horizontal-row" id="tvMoviesRow"></div>
+      </section>
+
+      <!-- ORIGINALS -->
+      <section class="tv-section">
+        <h2>Apple Originals</h2>
+        <div class="tv-horizontal-row" id="tvOriginalsRow"></div>
+      </section>
+
+      <!-- SERIES -->
+      <section class="tv-section">
+        <h2>Must-Watch Series</h2>
+        <div class="tv-horizontal-row" id="tvSeriesRow"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- DETAIL PAGE -->
+  <div id="tvDetailPage" class="tv-page tv-hidden">
+    <div class="tv-detail-banner" id="tvDetailBanner">
+      <button id="tvDetailBack" class="tv-back">‹</button>
+    </div>
+
+    <div class="tv-detail-content">
+      <span class="tv-original-label"> ORIGINAL</span>
+      <h1 id="tvDetailTitle">Movie Title</h1>
+      <p id="tvDetailMeta"></p>
+      <p id="tvDetailDescription"></p>
+
+      <button id="tvPlayButton" class="tv-play-button">
+        ▶ Play
+      </button>
+
+      <button id="tvAddButton" class="tv-add-button">
+        + Add to Up Next
+      </button>
+    </div>
+  </div>
+
+  <!-- PLAYER PAGE -->
+  <div id="tvPlayerPage" class="tv-page tv-hidden">
+    <header class="tv-player-header">
+      <span><span></span></span>
+    </header>
+
+    <div class="tv-player-container">
+      <button id="tvPlayerBack" class="tv-back">‹ Back</button>
+      <video id="tvVideo" controls playsinline>
+      </video>
+      <div id="tvVideoPlaceholder">
+        <span>▶</span>
+        <p>Select a video to watch</p>
+      </div>
+    </div>
+  </div>
+
+
+
+</section>
+
+</div>
+
+      <!-- Konten tambahan halaman Home dapat ditempatkan di sini. -->
+        </section>
+    <div class="home-indicator"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
