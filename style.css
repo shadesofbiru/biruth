@@ -4983,15 +4983,6 @@ body {
     display: block;
     border-radius: inherit;
 }
-/* Lock Screen tidak menerima interaksi setelah login */
-#lockScreen.dismissed {
-    pointer-events: none !important;
-    visibility: hidden !important;
-}
-
-/* Halaman Home tetap bisa menerima interaksi */
-#unlockedScreen.visible {
-    pointer-events: auto !important;
-    visibility: visible !important;
-    z-index: 10;
+#lockScreen.dismissed #swipeButton {
+    display: none !important;
 }
