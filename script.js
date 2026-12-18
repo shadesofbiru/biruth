@@ -357,8 +357,8 @@ const photoViewerCaption = document.getElementById("photoViewerCaption");
 const photoViewerClose = document.getElementById("photoViewerClose");
 const photosCount = document.getElementById("photosCount");
 const photosSelect = document.getElementById("photosSelect");
-// Isi Library dengan 50 foto berbeda.
-const libraryPhotoCount = 50;
+// Isi Library dengan 69 foto berbeda.
+const libraryPhotoCount = 69;
 const libraryPhotoUrl = index => `photos/foto${index + 1}.jpg`;
 if (photosGrid) {
     photosGrid.innerHTML = "";
@@ -386,7 +386,7 @@ if (photosGrid) {
             photoViewer.classList.add("visible");
         });
     }
-    photosCount.textContent = "50 Photos";
+    photosCount.textContent = "69 Photos";
 }
 photosIcon?.addEventListener("click", () => {
     photosApp.classList.add("visible");
