@@ -34,6 +34,8 @@ setInterval(updateClock, 1000);
 // Pindah dari lock screen ke layar passcode.
 
 function openPasscode() {
+    if (unlockedScreen.classList.contains("visible")) return;
+
     lockScreen.classList.add("dismissed");
 
     passcodeScreen.style.visibility = "visible";
@@ -64,17 +66,25 @@ phone.addEventListener("touchstart", event => {
     touchStartY = event.changedTouches[0].clientY;
 }, { passive: true });
 phone.addEventListener("touchend", event => {
-    if (touchStartY === null)
-        return;
+    if (touchStartY === null) return;
+
     const difference = touchStartY - event.changedTouches[0].clientY;
-    if (difference > 45 &&
-        !passcodeScreen.classList.contains("visible")) {
+
+    if (
+        difference > 45 &&
+        !passcodeScreen.classList.contains("visible") &&
+        !unlockedScreen.classList.contains("visible")
+    ) {
         openPasscode();
     }
-    else if (difference < -70 &&
-        passcodeScreen.classList.contains("visible")) {
+
+    else if (
+        difference < -70 &&
+        passcodeScreen.classList.contains("visible")
+    ) {
         closePasscode();
     }
+
     touchStartY = null;
 }, { passive: true });
 // Mengisi empat titik passcode.
