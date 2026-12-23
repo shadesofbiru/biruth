@@ -151,6 +151,7 @@ document.addEventListener("keydown", event => {
     }
 });
 // Popup notifikasi otomatis.
+// Popup notifikasi otomatis.
 const notifications = [
     {
         title: "Biru ♡",
@@ -165,6 +166,30 @@ const notifications = [
         message: "Pass codenya 0418."
     }
 ];
+
+// Cek Monthversary setiap tanggal 18.
+const today = new Date();
+const startDate = new Date(2026, 3, 18);
+
+if (today.getDate() === 18) {
+    const totalMonths =
+        (today.getFullYear() - startDate.getFullYear()) * 12 +
+        (today.getMonth() - startDate.getMonth());
+
+    const ordinal = (n) => {
+        if (n % 100 >= 11 && n % 100 <= 13) return n + "th";
+        if (n % 10 === 1) return n + "st";
+        if (n % 10 === 2) return n + "nd";
+        if (n % 10 === 3) return n + "rd";
+        return n + "th";
+    };
+
+    notifications[0].message =
+        totalMonths === 0
+            ? "Happy Monthversary! ♡ Our little story begins today."
+            : `Happy ${ordinal(totalMonths)} Monthversary! ♡`;
+}
+
 let notificationIndex = 0;
 function showPopup() {
 
@@ -4616,3 +4641,334 @@ spotifyPlayerSheet.addEventListener("touchend", event => {
         spotifyPreviousTrack();
     }
 }, { passive: true });
+
+/* =================================
+   MONTHVERSARY APP
+   SHOW ONLY EVERY 18TH
+================================= */
+
+const anniversaryApp = document.getElementById("anniversaryApp");
+
+const monthversaryIcon = document.querySelector(
+  '.app-item[data-app="Monthversary"]'
+);
+
+const anniversaryBack = document.getElementById("anniversaryBack");
+
+const monthversaryDate = document.getElementById("monthversaryDate");
+const monthversaryGreeting = document.getElementById("monthversaryGreeting");
+const monthversaryLetter = document.getElementById("monthversaryLetter");
+
+
+/* =================================
+   MONTHLY LETTER COLLECTION
+================================= */
+
+const monthversaryLetters = {
+
+  0: {
+    date: "JANUARY 18TH · WITH LOVE",
+    greeting: "Dear You,",
+    paragraphs: [
+      "Happy Monthversary! A new year begins, and I'm glad another part of it gets to be a chapter in our story.",
+      "Thank you for being part of my days, for the little conversations, and for all the moments that make ordinary days feel special.",
+      "I hope this year brings us more reasons to smile, more memories to keep, and more chances to understand each other.",
+      "Here's to a beautiful beginning and another month of us.",
+      "May this story keep unfolding, one little chapter at a time."
+    ],
+    highlight: "A new year, another chapter of us."
+  },
+
+  1: {
+    date: "FEBRUARY 18TH · WITH LOVE",
+    greeting: "My Dearest,",
+    paragraphs: [
+      "Happy Monthversary! February may be the shortest month, but it still has room for another beautiful memory of us.",
+      "I appreciate the little things you do, the time we share, and the happiness hidden in our simplest moments.",
+      "I hope we never forget that meaningful stories are built from small things: patience, kindness, and understanding.",
+      "Thank you for making this chapter worth remembering.",
+      "Let's keep collecting little moments together."
+    ],
+    highlight: "Even the shortest month can hold beautiful memories."
+  },
+
+  2: {
+    date: "MARCH 18TH · WITH LOVE",
+    greeting: "Dear You,",
+    paragraphs: [
+      "Happy Monthversary! Another month has quietly become a memory, and I'm grateful that our story keeps moving forward.",
+      "Every conversation and every little moment has its own place in this journey. Some are funny, some are simple, but all of them matter.",
+      "I hope we continue to learn about each other and appreciate the things that make our story unique.",
+      "Thank you for being part of this little adventure.",
+      "Here's to another page filled with memories."
+    ],
+    highlight: "The best memories are often made in ordinary moments."
+  },
+
+  3: {
+    date: "APRIL 18TH · WITH LOVE",
+    greeting: "My Dear,",
+    paragraphs: [
+      "Happy Monthversary! Another eighteenth has arrived, bringing another reason to look back at everything we've shared.",
+      "I hope you know how much the little things matter. A simple message, a shared laugh, or a random conversation can make a day memorable.",
+      "May we always find time to appreciate those moments instead of letting them pass unnoticed.",
+      "Thank you for another month of stories, laughter, and memories.",
+      "Let's make the next chapter just as meaningful."
+    ],
+    highlight: "Little moments, treasured forever."
+  },
+
+  4: {
+    date: "MAY 18TH · WITH LOVE",
+    greeting: "Dear You,",
+    paragraphs: [
+      "Happy Monthversary! Time keeps moving, and somehow we have another collection of moments to look back on.",
+      "I hope this month has reminded us that a good story doesn't need to be perfect. It only needs honesty, effort, and a little kindness.",
+      "Thank you for every moment that made this month feel a little brighter.",
+      "May we keep finding joy in the simple things and reasons to celebrate every eighteenth.",
+      "Here's to another lovely chapter."
+    ],
+    highlight: "Another month, another reason to be grateful."
+  },
+
+  5: {
+    date: "JUNE 18TH · WITH LOVE",
+    greeting: "My Dearest,",
+    paragraphs: [
+      "Happy Monthversary! Half a year is a collection of days, conversations, and memories that deserve to be remembered.",
+      "Looking back, I hope we can appreciate how much can happen in the smallest moments.",
+      "Thank you for being part of this journey and for making ordinary days become stories worth keeping.",
+      "May the months ahead bring new adventures and more reasons to smile.",
+      "I'm glad we get to add another page to this story."
+    ],
+    highlight: "Six months of little moments worth keeping."
+  },
+
+  6: {
+    date: "JULY 18TH · WITH LOVE",
+    greeting: "Dear You,",
+    paragraphs: [
+      "Happy Monthversary! A new chapter arrives, and with it comes another opportunity to create memories.",
+      "I hope we keep discovering new things about each other, sharing stories, and finding happiness in unexpected places.",
+      "Thank you for every little moment that has become part of our story.",
+      "May we always make room for laughter, patience, and understanding.",
+      "Here's to everything still waiting for us."
+    ],
+    highlight: "Our story is still beautifully unfolding."
+  },
+
+  7: {
+    date: "AUGUST 18TH · WITH LOVE",
+    greeting: "My Dear,",
+    paragraphs: [
+      "Happy Monthversary! Another month has passed, and I have another reason to be thankful for the memories we've made.",
+      "Some days may be busy, some may be quiet, but I hope we always remember to appreciate the time we share.",
+      "Thank you for all the little things that make this journey meaningful.",
+      "May our story continue to grow with every new experience.",
+      "Let's keep making memories that we'll look back on someday."
+    ],
+    highlight: "Every chapter has something beautiful to remember."
+  },
+
+  8: {
+    date: "SEPTEMBER 18TH · WITH LOVE",
+    greeting: "Dear You,",
+    paragraphs: [
+      "Happy Monthversary! September brings another page to our little collection of memories.",
+      "I hope we never stop being curious about each other, never stop sharing stories, and never take the little things for granted.",
+      "Thank you for the moments that made this month special, even the ones that seemed ordinary at first.",
+      "May we continue to grow through every chapter.",
+      "Here's to another month worth celebrating."
+    ],
+    highlight: "A little more time, a little more to remember."
+  },
+
+  9: {
+    date: "OCTOBER 18TH · WITH LOVE",
+    greeting: "My Dearest,",
+    paragraphs: [
+      "Happy Monthversary! Another eighteenth is here, and another chapter is ready to be added to our story.",
+      "I hope the memories we've made remind us that happiness can be found in the simplest things.",
+      "Thank you for every conversation, every laugh, and every little moment we've shared.",
+      "May we always choose to appreciate the journey, not just the milestones.",
+      "Let's keep writing this story at our own pace."
+    ],
+    highlight: "The little things make the biggest memories."
+  },
+
+  10: {
+    date: "NOVEMBER 18TH · WITH LOVE",
+    greeting: "Dear You,",
+    paragraphs: [
+      "Happy Monthversary! As another month comes around, I find another reason to appreciate this journey.",
+      "There are so many little moments that make a story special, and I hope we keep creating more of them.",
+      "Thank you for being part of the memories that make this month worth remembering.",
+      "May the next chapter bring more laughter, understanding, and beautiful surprises.",
+      "Here's to another month of our story."
+    ],
+    highlight: "Some memories deserve their own special page."
+  },
+
+  11: {
+    date: "DECEMBER 18TH · WITH LOVE",
+    greeting: "My Dearest,",
+    paragraphs: [
+      "Happy Monthversary! The year is almost over, but our little collection of memories keeps growing.",
+      "Looking back, I hope we can smile at everything we've experienced and appreciate every little chapter along the way.",
+      "Thank you for being part of this year's stories, conversations, and unforgettable moments.",
+      "May the next year give us even more reasons to celebrate and more memories to treasure.",
+      "Here's to the end of one chapter and the beginning of another."
+    ],
+    highlight: "One year of memories, countless chapters still ahead."
+  }
+
+};
+
+
+/* =================================
+   UPDATE MONTHLY LETTER
+================================= */
+
+function updateMonthversaryLetter() {
+
+  const today = new Date();
+
+  const currentDay = today.getDate();
+  const currentMonth = today.getMonth();
+
+  // MENU ONLY APPEARS ON THE 18TH
+  if (monthversaryIcon) {
+    monthversaryIcon.style.display =
+      currentDay === 18 ? "" : "none";
+  }
+
+  // Close the app if it is not the 18th
+  if (currentDay !== 18) {
+    anniversaryApp?.classList.remove("visible");
+    return;
+  }
+
+  const letter = monthversaryLetters[currentMonth];
+
+  if (!letter) return;
+
+  // Update date and greeting
+  monthversaryDate.textContent = letter.date;
+  monthversaryGreeting.textContent = letter.greeting;
+
+  // Update letter paragraphs without changing the design
+  monthversaryLetter.innerHTML = "";
+
+  letter.paragraphs.forEach((paragraph) => {
+    const p = document.createElement("p");
+    p.textContent = paragraph;
+    monthversaryLetter.appendChild(p);
+  });
+
+  // Special closing sentence
+  const highlight = document.createElement("p");
+  highlight.className = "letter-highlight";
+  highlight.textContent = letter.highlight;
+
+  monthversaryLetter.appendChild(highlight);
+}
+
+
+/* =================================
+   OPEN AND CLOSE APP
+================================= */
+
+function openAnniversaryApp() {
+
+  if (new Date().getDate() !== 18) return;
+
+  updateMonthversaryLetter();
+
+  anniversaryApp.classList.add("visible");
+}
+
+function closeAnniversaryApp() {
+  anniversaryApp.classList.remove("visible");
+}
+
+monthversaryIcon?.addEventListener(
+  "click",
+  openAnniversaryApp
+);
+
+anniversaryBack?.addEventListener(
+  "click",
+  closeAnniversaryApp
+);
+
+
+/* =================================
+   INITIAL CHECK
+================================= */
+
+updateMonthversaryLetter();
+
+/* =================================
+   MONTHVERSARY NOTIFICATION
+================================= */
+
+// Tanggal awal hubungan
+const monthversaryStart = new Date(2026, 3, 18);
+
+function updateMonthversaryNotification() {
+  const today = new Date();
+
+  const notification = document.getElementById(
+    "monthversaryNotification"
+  );
+
+  const message = document.getElementById(
+    "monthversaryNotificationText"
+  );
+
+  if (!notification || !message) return;
+
+  // Hanya muncul tanggal 18
+  if (today.getDate() !== 18) {
+    notification.hidden = true;
+    return;
+  }
+
+  // Hitung jumlah bulan sejak 18 April 2026
+  const totalMonths =
+    (today.getFullYear() - monthversaryStart.getFullYear()) * 12 +
+    (today.getMonth() - monthversaryStart.getMonth());
+
+  // Belum mencapai tanggal awal
+  if (totalMonths < 0) {
+    notification.hidden = true;
+    return;
+  }
+
+  notification.hidden = false;
+
+  // Kalimat untuk setiap bulan
+  if (totalMonths === 0) {
+    message.textContent = "Our journey starts today. ♡";
+  } else {
+    const ordinal = (number) => {
+      const suffixes = ["th", "st", "nd", "rd"];
+      const value = number % 100;
+
+      return number +
+        (suffixes[(value - 20) % 10] ||
+         suffixes[value] ||
+         suffixes[0]);
+    };
+
+    message.textContent =
+      `Happy ${ordinal(totalMonths)} month together! ♡`;
+  }
+}
+
+// Jalankan saat halaman dibuka
+updateMonthversaryNotification();
+
+// Periksa tanggal setiap menit
+setInterval(updateMonthversaryNotification, 60000);
+
