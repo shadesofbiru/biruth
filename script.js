@@ -1205,6 +1205,7 @@ const cityLocations = {
                 "coords": [-6.89527, 107.61312],
                 "photo": "images/bandung/kisah-manis-dago.jpg",
                 photos: [
+                            "images/bandung/dbandung/kisah-manis-dago1.jpg",
                             "images/bandung/dbandung/kisah-manis-dago2.jpg",
                             "images/bandung/dbandung/kisah-manis-dago3.jpg"
                         ]
@@ -1239,7 +1240,9 @@ const cityLocations = {
                 photos: [
                             "images/bandung/dbandung/foursis-riau2.jpg",
                             "images/bandung/dbandung/foursis-riau3.jpg",
-                            "images/bandung/dbandung/foursis-riau4.jpg"
+                            "images/bandung/dbandung/foursis-riau4.jpg",
+                            "images/bandung/dbandung/foursis-riau5.jpg",
+                            "images/bandung/dbandung/foursis-riau6.jpg"
                         ]
             },
             {
@@ -1316,7 +1319,12 @@ const cityLocations = {
                 "website": "-",
                 "rating": "",
                 "coords": [-6.908832468946073, 107.60873874932999],
-                "photo": "images/bandung/mcdonald-s-bec.jpg"
+                "photo": "images/bandung/mcdonald-s-bec.jpg",
+                photos: [
+                            "images/bandung/dbandung/mcdonald-s-bec1.jpg",
+                            "images/bandung/dbandung/mcdonald-s-bec2.png",
+                            "images/bandung/dbandung/mcdonald-s-bec3.png"
+                        ]
             },
             {
                 "name": "Studio Family Karaoke BEC",
@@ -1328,7 +1336,13 @@ const cityLocations = {
                 "website": "-",
                 "rating": "",
                 "coords": [-6.90808, 107.60892],
-                "photo": "images/bandung/studio-family-karaoke-bec.jpg"
+                "photo": "images/bandung/studio-family-karaoke-bec.jpg",
+                photos: [
+                            "images/bandung/dbandung/studio-family-karaoke-bec1.jpg",
+                            "images/bandung/dbandung/studio-family-karaoke-bec2.png",
+                            "images/bandung/dbandung/studio-family-karaoke-bec3.png"
+                        ]
+                
             },
             {
                 "name": "2F Coffee",
@@ -1340,7 +1354,12 @@ const cityLocations = {
                 "website": "-",
                 "rating": "",
                 "coords": [-6.926457881378176, 107.61328486467373],
-                "photo": "images/bandung/2f-coffee-bandung.jpg"
+                "photo": "images/bandung/2f-coffee-bandung.jpg",
+                photos: [
+                            "images/bandung/dbandung/2f-coffee-bandung1.jpg",
+                            "images/bandung/dbandung/2f-coffee-bandung2.png",
+                            "images/bandung/dbandung/2f-coffee-bandung3.png"
+                        ]
             },
             {
                 "name": "Four C'S Cafe Eatery",
@@ -1352,7 +1371,16 @@ const cityLocations = {
                 "website": "-",
                 "rating": "",
                 "coords": [-6.887899559519036, 107.61518229536026],
-                "photo": "images/bandung/foursis-dipatiukur.jpg"
+                "photo": "images/bandung/foursis-dipatiukur.jpg",
+                photos: [
+                            "images/bandung/dbandung/foursis-dipatiukur1.jpg",
+                            "images/bandung/dbandung/foursis-dipatiukur2.png",
+                            "images/bandung/dbandung/foursis-dipatiukur3.jpg",
+                            "images/bandung/dbandung/foursis-dipatiukur4.png",
+                            "images/bandung/dbandung/foursis-dipatiukur5.jpg",
+                            "images/bandung/dbandung/foursis-dipatiukur6.png",
+                            "images/bandung/dbandung/foursis-dipatiukur7.jpg"
+                        ]
             },
             {
                 "name": "V Hotel & Residence",
@@ -1364,7 +1392,16 @@ const cityLocations = {
                 "website": "http://www.vhotelresidence.com/",
                 "rating": "",
                 "coords": [-6.881712316947445, 107.584734424196],
-                "photo": "images/bandung/v-hotel-residence-bandung.jpg"
+                "photo": "images/bandung/v-hotel-residence-bandung.jpg",
+                photos: [
+                            "images/bandung/dbandung/v-hotel-residence-bandung1.jpg",
+                            "images/bandung/dbandung/v-hotel-residence-bandung2.png",
+                            "images/bandung/dbandung/v-hotel-residence-bandung3.jpg",
+                            "images/bandung/dbandung/v-hotel-residence-bandung4.png",
+                            "images/bandung/dbandung/v-hotel-residence-bandung5.jpg",
+                            "images/bandung/dbandung/v-hotel-residence-bandung6.png",
+                            "images/bandung/dbandung/v-hotel-residence-bandung7.jpg"
+                        ]
             },
             {
                 "name": "Pasar Bunga Pandu",
@@ -1376,7 +1413,11 @@ const cityLocations = {
                 "website": "-",
                 "rating": "",
                 "coords": [-6.906002271250688, 107.59423648186744],
-                "photo": "images/bandung/pasar-bunga-pandu.jpg"
+                "photo": "images/bandung/pasar-bunga-pandu.jpg",
+                photos: [
+                            "images/bandung/dbandung/pasar-bunga-pandu1.jpg"
+                        ]
+                
             },
             {
                 "name": "Calluna All Day",
@@ -1388,7 +1429,16 @@ const cityLocations = {
                 "website": "-",
                 "rating": "",
                 "coords": [-6.90483511965762, 107.60160322604742],
-                "photo": "images/bandung/calluna-all-day.jpg"
+                "photo": "images/bandung/calluna-all-day.jpg",
+                photos: [
+                            "images/bandung/dbandung/calluna-all-day1.jpg",
+                            "images/bandung/dbandung/calluna-all-day2.png",
+                            "images/bandung/dbandung/calluna-all-day3.jpg",
+                            "images/bandung/dbandung/calluna-all-day4.png",
+                            "images/bandung/dbandung/calluna-all-day5.jpg",
+                            "images/bandung/dbandung/calluna-all-day6.png",
+                            "images/bandung/dbandung/calluna-all-day7.jpg"
+                        ]
             },
             {
                 "name": "Kopi Cantel",
@@ -1400,7 +1450,13 @@ const cityLocations = {
                 "website": "-",
                 "rating": "",
                 "coords": [-6.904555368490133, 107.62000018186751],
-                "photo": "images/bandung/kopi-cantel-progo.jpg"
+                "photo": "images/bandung/kopi-cantel-progo.jpg",
+                photos: [
+                            "images/bandung/dbandung/kopi-cantel-progo1.jpg",
+                            "images/bandung/dbandung/kopi-cantel-progo2.png",
+                            "images/bandung/dbandung/kopi-cantel-progo3.jpg",
+                            "images/bandung/dbandung/kopi-cantel-progo4.png"
+                        ]
             },
             {
                 "name": "Universitas Kristen Maranatha",
@@ -1412,7 +1468,13 @@ const cityLocations = {
                 "website": "-",
                 "rating": "",
                 "coords": [-6.885673012662685, 107.58052789536023],
-                "photo": "images/bandung/universitas-kristen-maranatha.jpg"
+                "photo": "images/bandung/universitas-kristen-maranatha.jpg",
+                photos: [
+                            "images/bandung/dbandung/universitas-kristen-maranatha1.jpg",
+                            "images/bandung/dbandung/universitas-kristen-maranatha2.png",
+                            "images/bandung/dbandung/universitas-kristen-maranatha3.jpg",
+                            "images/bandung/dbandung/universitas-kristen-maranatha4.png"
+                        ]
             },
             {
                 "name": "Warunk Mang Aden",
@@ -1424,7 +1486,10 @@ const cityLocations = {
                 "website": "-",
                 "rating": "",
                 "coords": [-6.886893058977352, 107.58345318001622],
-                "photo": "images/bandung/warunk-mang-aden.jpg"
+                "photo": "images/bandung/warunk-mang-aden.jpg",
+                photos: [
+                            "images/bandung/dbandung/warunk-mang-aden1.jpg"
+                        ]
             },
             {
                 "name": "Kopi Kenangan - Djunjunan Pasteur Bandung (DT)",
@@ -1436,7 +1501,10 @@ const cityLocations = {
                 "website": "https://www.kopikenangan.com/",
                 "rating": "",
                 "coords": [-6.894633363143141, 107.58862622234454],
-                "photo": "images/bandung/kopi-kenangan-djunjunan-pasteur.jpg"
+                "photo": "images/bandung/kopi-kenangan-djunjunan-pasteur.jpg",
+                photos: [
+                            "images/bandung/dbandung/kopi-kenangan-djunjunan-pasteur1.jpg"
+                        ]
             },
             {
                 "name": "Gereja Katolik Katedral Santo Petrus, Bandung",
@@ -1448,7 +1516,13 @@ const cityLocations = {
                 "website": "http://www.katedralbandung.org/",
                 "rating": "",
                 "coords": [-6.914590673906164, 107.61058413768832],
-                "photo": "images/bandung/saint-peter-s-cathedral-bandung.jpg"
+                "photo": "images/bandung/saint-peter-s-cathedral-bandung.jpg",
+                photos: [
+                            "images/bandung/dbandung/saint-peter-s-cathedral-bandung1.jpg",
+                            "images/bandung/dbandung/saint-peter-s-cathedral-bandung2.png",
+                            "images/bandung/dbandung/saint-peter-s-cathedral-bandung3.jpg",
+                            "images/bandung/dbandung/saint-peter-s-cathedral-bandung4.png"
+                        ]
             },
             {
                 "name": "Tom Sushi • PVJ Mall",
