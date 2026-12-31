@@ -1633,7 +1633,15 @@ const cityLocations = {
                 "website": "http://www.thisismankind.co/",
                 "rating": "",
                 "coords": [-6.903897576440149, 107.6204154530319],
-                "photo": "images/bandung/fondness-bandung.jpg"
+                "photo": "images/bandung/fondness-bandung.jpg",
+                photos: [
+                            "images/bandung/dbandung/fondness-bandung1.jpg",
+                            "images/bandung/dbandung/fondness-bandung2.png",
+                            "images/bandung/dbandung/fondness-bandung3.png",
+                            "images/bandung/dbandung/fondness-bandung4.png",
+                            "images/bandung/dbandung/fondness-bandung5.png",
+                            "images/bandung/dbandung/fondness-bandung6.png"
+                        ]
             },
             {
                 "name": "Peach of Cake",
@@ -1645,7 +1653,10 @@ const cityLocations = {
                 "website": "https://instagram.com/peachofcakeid?igshid=YmMyMTA2M2Y=",
                 "rating": "",
                 "coords": [-6.880855758952267, 107.59771597310605],
-                "photo": "images/bandung/peach-of-cake-bandung.jpg"
+                "photo": "images/bandung/peach-of-cake-bandung.jpg",
+                photos: [
+                            "images/bandung/dbandung/peach-of-cake-bandung1.jpg"
+                        ]
             },
             {
                 "name": "Kawan Kopi, Ciumbuleuit",
@@ -1657,7 +1668,15 @@ const cityLocations = {
                 "website": "https://instagram.com/kawankopi.co",
                 "rating": "",
                 "coords": [-6.868926224930196, 107.6051555685595],
-                "photo": "images/bandung/kawan-coffee-bandung.jpg"
+                "photo": "images/bandung/kawan-coffee-bandung.jpg",
+                photos: [
+                            "images/bandung/dbandung/kawan-coffee-bandung1.jpg",
+                            "images/bandung/dbandung/kawan-coffee-bandung2.png",
+                            "images/bandung/dbandung/kawan-coffee-bandung3.png",
+                            "images/bandung/dbandung/kawan-coffee-bandung4.png",
+                            "images/bandung/dbandung/kawan-coffee-bandung5.png"
+                        ]
+                
             },
             {
                 "name": "Lawson Surya Sumantri",
@@ -1681,7 +1700,12 @@ const cityLocations = {
                 "website": "https://viohotel.com/vio-pasteur",
                 "rating": "",
                 "coords": [-6.891882620819684, 107.58218460885315],
-                "photo": "images/bandung/vio-hotel-pasteur.jpg"
+                "photo": "images/bandung/vio-hotel-pasteur.jpg",
+                photos: [
+                            "images/bandung/dbandung/vio-hotel-pasteur1.jpg",
+                            "images/bandung/dbandung/vio-hotel-pasteur2.png"
+                        ]
+                
             },
             {
                 "name": "Bergamot",
@@ -1693,7 +1717,11 @@ const cityLocations = {
                 "website": "-",
                 "rating": "",
                 "coords": [-6.878866119067652, 107.58393806652451],
-                "photo": "images/bandung/bergamot-bandung.jpg"
+                "photo": "images/bandung/bergamot-bandung.jpg",
+                photos: [
+                            "images/bandung/dbandung/bergamot-bandung1.jpg",
+                            "images/bandung/dbandung/bergamot-bandung2.png"
+                        ]
             },
             {
                 "name": "Dimsum Sembilan Ayam",
@@ -1759,7 +1787,11 @@ const cityLocations = {
                 "website": "https://instagram.com/mi_ma_dre",
                 "rating": "",
                 "coords": [-6.908851822021293, 107.6230992284261],
-                "photo": "images/bandung/mimadre-cihapit.jpg"
+                "photo": "images/bandung/mimadre-cihapit.jpg",
+                photos: [
+                            "images/bandung/dbandung/mimadre-cihapit1.jpg",
+                            "images/bandung/dbandung/mimadre-cihapit2.jpg"
+                        ]
             }
         ]
     }
