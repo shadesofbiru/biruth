@@ -1298,16 +1298,20 @@ const cityLocations = {
                 "photo": "images/bandung/kopi-mandja-roastery.jpg"
             },
             {
-                "name": "Bandung Electronics Center",
+                "name": "Paskal Bandung",
                 "category": "Tempat",
-                "address": "Jl. Purnawarman No.13-15, Babakan Ciamis, Kec. Sumur Bandung, Kota Bandung, Jawa Barat 40117",
+                "address": "Komplek Paskal Hypersquare, Jl. Pasir Kaliki No.25-27, Kb. Jeruk, Kec. Andir, Kota Bandung, Jawa Barat 40241",
                 "description": "-",
-                "hours": "Buka · Tutup pukul 21.00",
-                "phone": "-",
-                "website": "-",
+                "hours": "Buka · Tutup pukul 22.00",
+                "phone": "02286062942",
+                "website": "https://23paskal.id/",
                 "rating": "",
-                "coords": [-6.90824, 107.60933],
-                "photo": "images/bandung/bec-bandung.jpg"
+                "coords": [-6.914860126423241, 107.59760026652422],
+                "photo": "images/bandung/paskal-bandung.jpg",
+                photos: [
+                            "images/bandung/dbandung/paskal-bandung1.jpg",
+                            "images/bandung/dbandung/paskal-bandung2.png"
+                        ]
             },
             {
                 "name": "McDonald's • Istana BEC Bandung",
@@ -1455,7 +1459,8 @@ const cityLocations = {
                             "images/bandung/dbandung/kopi-cantel-progo1.jpg",
                             "images/bandung/dbandung/kopi-cantel-progo2.png",
                             "images/bandung/dbandung/kopi-cantel-progo3.jpg",
-                            "images/bandung/dbandung/kopi-cantel-progo4.png"
+                            "images/bandung/dbandung/kopi-cantel-progo4.png",
+                            "images/bandung/dbandung/kopi-cantel-progo5.png"
                         ]
             },
             {
@@ -1534,7 +1539,10 @@ const cityLocations = {
                 "website": "https://instagram.com/tomsushiidn?igshid=YmMyMTA2M2Y=",
                 "rating": "",
                 "coords": [-6.888827960018394, 107.59592243768843],
-                "photo": "images/bandung/tom-sushi-pvj-mall.jpg"
+                "photo": "images/bandung/tom-sushi-pvj-mall.jpg",
+                photos: [
+                            "images/bandung/dbandung/tom-sushi-pvj-mall1.jpg"
+                        ]
             },
             {
                 "name": "Lenscape Studio Bandung (Grandma's House)",
@@ -1546,7 +1554,15 @@ const cityLocations = {
                 "website": "https://linktr.ee/lenscape.idn",
                 "rating": "",
                 "coords": [-6.911815719832528, 107.63129177816587],
-                "photo": "images/bandung/lenscape-studio-bandung-grandma-s-house.jpg"
+                "photo": "images/bandung/lenscape-studio-bandung-grandma-s-house.jpg",
+                photos: [
+                            "images/bandung/dbandung/lenscape-studio-bandung-grandma-s-house1.jpg",
+                            "images/bandung/dbandung/lenscape-studio-bandung-grandma-s-house2.png",
+                            "images/bandung/dbandung/lenscape-studio-bandung-grandma-s-house3.jpg",
+                            "images/bandung/dbandung/lenscape-studio-bandung-grandma-s-house4.png",
+                            "images/bandung/dbandung/lenscape-studio-bandung-grandma-s-house5.png"
+                        ]
+                
             },
             {
                 "name": "Spesial Soto Boyolali (SSB) Hj Hesti Widodo, Trunojoyo",
@@ -1558,7 +1574,11 @@ const cityLocations = {
                 "website": "-",
                 "rating": "",
                 "coords": [-6.902165365160324, 107.61371511956138],
-                "photo": "images/bandung/spesial-soto-boyolali-hj-hesti-trunojoyo.jpg"
+                "photo": "images/bandung/spesial-soto-boyolali-hj-hesti-trunojoyo.jpg",
+                photos: [
+                            "images/bandung/dbandung/spesial-soto-boyolali-hj-hesti-trunojoyo1.jpg",
+                            "images/bandung/dbandung/spesial-soto-boyolali-hj-hesti-trunojoyo2.png"
+                        ]
             },
             {
                 "name": "Hidden Farm Cafe",
@@ -1570,7 +1590,14 @@ const cityLocations = {
                 "website": "https://www.instagram.com/hiddenfarm.cafe?igsh=MWJlOWxhNXhxNjBvdw==",
                 "rating": "",
                 "coords": [-6.857629351571944, 107.63705548001715],
-                "photo": "images/bandung/hidden-farm-plantshop-cafe.jpg"
+                "photo": "images/bandung/hidden-farm-plantshop-cafe.jpg",
+                photos: [
+                            "images/bandung/dbandung/hidden-farm-plantshop-cafe1.jpg",
+                            "images/bandung/dbandung/hidden-farm-plantshop-cafe2.png",
+                            "images/bandung/dbandung/hidden-farm-plantshop-cafe3.jpg",
+                            "images/bandung/dbandung/hidden-farm-plantshop-cafe4.png",
+                            "images/bandung/dbandung/hidden-farm-plantshop-cafe5.png"
+                        ]
             },
             {
                 "name": "Seblak Mamah Saleh",
